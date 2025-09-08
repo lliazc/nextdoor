@@ -82,14 +82,12 @@ sprite_frames = SubResource("SpriteFrames_3mbxo")
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-visible = false
 z_index = 1
 position = Vector2(1018, 529)
 rotation = 1.59831
 shape = SubResource("CapsuleShape2D_l8wry")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
-visible = false
 z_index = 1
 position = Vector2(1018, 529)
 rotation = 1.59831

@@ -4,12 +4,14 @@ extends Node2D
 @onready var hover_label = $Label
 @onready var quadro: PackedScene = preload("res://objetos/scene/quadro.tscn")
 @onready var luz = $corredorluz2
+@export var inimigo_cena: PackedScene = preload("res://cenas/inimigo.tscn")
+var inimigo_instancia: Node2D
+@onready var inimigos_node = $Inimigos
 
 
 func _ready():
 	piscar_luz()
-	$inimigos.hide()
-
+	
 	if hover_label:
 		hover_label.visible = false
 	$recepcao.hide()
@@ -26,19 +28,52 @@ func _ready():
 	$quadro.mouse_exited.connect(_on_mouse_exited_quadro)
 	$quadro.input_event.connect(_on_input_event_quadro)
 	
-	
+	#for inimigo in $inimigos.get_children():
+		#if inimigo.has_signal("inimigo_removido"):
+			#inimigo.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
 	
 	if Dados.gravador == true:
 		$recepcao.show()
 		$recepcao.mouse_entered.connect(_on_mouse_entered_recepcao)
 		$recepcao.mouse_exited.connect(_on_mouse_exited_recepcao)
 		$recepcao.input_event.connect(_on_input_event_recepcao)
-		$inimigos.show()
+		spawnar_inimigo()
 		
 		
 		
+func spawnar_inimigo():
+	# Remove instância anterior se ainda existir
+	if is_instance_valid(inimigo_instancia):
+		inimigo_instancia.queue_free()
 
+	# Cria uma nova instância do inimigo
+	inimigo_instancia = inimigo_cena.instantiate()
+	inimigos_node.add_child(inimigo_instancia)
+
+	# Define posição visível de teste
+	inimigo_instancia.position = Vector2(200, 200)
 	
+	# Ou, se quiser usar posição aleatória depois:
+	# var limite_x = 1024
+	# var limite_y = 600
+	# inimigo_instancia.position = Vector2(
+	#     randf_range(0, limite_x),
+	#     randf_range(0, limite_y)
+	# )
+
+	# Conecta o sinal
+	inimigo_instancia.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
+
+
+	# Conecta o sinal "inimigo_removido" da instância
+	inimigo_instancia.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
+
+func _on_inimigo_removido():
+	# Espera um pouco antes de spawnar outro (opcional)
+	await get_tree().create_timer(0.5).timeout
+	spawnar_inimigo()
+
+
 func _on_input_event_recepcao(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Dados.chave_control == true:
@@ -121,3 +156,7 @@ func piscar_luz_corrotina() -> void:
 
 	# Depois de piscar, deixar a luz acesa
 	luz.visible = true
+
+
+
+	

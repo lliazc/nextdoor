@@ -11,7 +11,7 @@ var diag = false
 var tradutor = false
 var gravador = false
 var codfase3 = false
-var senha = "louca"
+var senha = "esquizofrênia" 
 
 
 # Variáveis para controle do inventário
