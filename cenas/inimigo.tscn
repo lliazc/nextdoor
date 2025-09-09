@@ -63,7 +63,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_hjbd6")
 }],
 "loop": true,
-"name": &"default",
+"name": &"idle",
 "speed": 5.0
 }]
 
@@ -78,6 +78,9 @@ script = ExtResource("1_l8wry")
 position = Vector2(1013, 529)
 scale = Vector2(6.90625, 6.90625)
 sprite_frames = SubResource("SpriteFrames_3mbxo")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.020083
 
 [node name="Area2D" type="Area2D" parent="."]
 

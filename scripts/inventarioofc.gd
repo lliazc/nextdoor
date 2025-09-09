@@ -1,35 +1,30 @@
 extends Node2D
-@onready var label = $Label
 
-func _ready() -> void:
-	
-	$Chave.hide()
-	$"CódigoFase1".hide()
-	$receita.hide()
-	$diagnostico.hide()
-	$gravador.hide()
-	$tradutor.hide()
-	$codigo3.hide()
-	$dica.hide()
-	
-	
-	if Dados.chave_quarto:
-		$Chave.show()
-	if  Dados.codfase1:
-		$"CódigoFase1".show()
-	if Dados.receitaf3:
-		$receita.show()
-	if Dados.diag:
-		$diagnostico.show()
-	if Dados.gravador:
-		$gravador.show()
-	if Dados.tradutor:
-		$tradutor.show()
-	if Dados.codfase3:
-		$codigo3.show()
-	if Dados.dica:
-		$dica.show()
-	if Dados.chave_escritorio:
-		label.text = "2"
-	if Dados.chave_control:
-		label.text = "3"
+# Botão do inventário que abre o item
+@onready var codigo_fase1_button = $CodigoFase1Button  
+
+# Caminho da cena do item
+const ITEM_CENAS = {
+	"CódigoFase1": "res://inventario/scene/codigo_fase_1.tscn"
+}
+
+func _ready():
+	# Conecta o botão ao método de abrir o item
+	codigo_fase1_button.pressed.connect(Callable(self, "abrir_codigo_fase1"))
+
+func abrir_codigo_fase1() -> void:
+	abrir_item("CódigoFase1")
+
+func abrir_item(item_name: String) -> void:
+	var scene_path = ITEM_CENAS.get(item_name, "")
+	if scene_path == "":
+		print("Item não encontrado")
+		return
+
+	var item_scene = load(scene_path).instantiate()
+	if not item_scene:
+		print("Erro: não foi possível instanciar o item")
+		return
+
+	get_tree().root.add_child(item_scene)
+	item_scene.global_position = Vector2(500, 300)

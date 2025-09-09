@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bsli2738naka"]
+[gd_scene load_steps=6 format=3 uid="uid://bsli2738naka"]
 
 [ext_resource type="Script" uid="uid://cno2s105xl8re" path="res://scripts/código.gd" id="1_5nto3"]
 [ext_resource type="Texture2D" uid="uid://q6djxekfjb4v" path="res://objetos/img/Recepção fase 5.png" id="1_yul7h"]
@@ -6,6 +6,12 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4qc0g"]
 size = Vector2(474.5, 479)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7w63y"]
+font_size = 25
+font_color = Color(1, 0.823529, 0, 1)
+shadow_size = 6
+shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
 
 [node name="código" type="Node2D"]
 script = ExtResource("1_5nto3")
@@ -21,10 +27,6 @@ texture = ExtResource("1_yul7h")
 position = Vector2(874, 581)
 shape = SubResource("RectangleShape2D_4qc0g")
 
-[node name="Label" type="Label" parent="."]
-offset_right = 40.0
-offset_bottom = 23.0
-
 [node name="luz" type="PointLight2D" parent="."]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
@@ -37,3 +39,27 @@ position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("3_4qc0g")
+
+[node name="Label" type="Label" parent="."]
+z_index = 2
+offset_top = 173.0
+offset_right = 1908.0
+offset_bottom = 236.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 21
+text = "Clique par interagir
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Labelfalas" type="Label" parent="."]
+offset_left = -300.0
+offset_top = 906.0
+offset_right = 2289.0
+offset_bottom = 986.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 21
+label_settings = SubResource("LabelSettings_7w63y")
+horizontal_alignment = 1

@@ -20,12 +20,9 @@ func _ready():
 	$Area2D/girar.mouse_entered.connect(_on_mouse_entered_)
 	$Area2D/girar.mouse_exited.connect(_on_mouse_exited)
 	$Area2D/chave.input_event.connect(_on_input_event_chave)
-	$Area2D/chave.mouse_entered.connect(_on_mouse_entered_chave)
+	#$Area2D/chave.mouse_entered.connect(_on_mouse_entered_chave)
 	$Area2D/chave.mouse_exited.connect(_on_mouse_exited_chave)
 	
-	falas.text = "Um quadro..."
-	await get_tree().create_timer(2.5).timeout
-	falas.text = "Apesar do rosto estar borrado, ele não é estranho."
 
 func _input(event):
 	if not processar_clique_global:
@@ -69,10 +66,10 @@ func _on_mouse_entered_():
 func _on_mouse_exited():
 	label.visible = false
 
-func _on_mouse_entered_chave():
-	if quadro_girado and not chave_coletada:
-		label.visible = true 
-		label.text = "Clique para pegar a chave"
+#func _on_mouse_entered_chave():
+	#if quadro_girado and not chave_coletada:
+		#label.visible = true 
+		#label.text = "Clique para pegar a chave"
 	
 func _on_mouse_exited_chave():
 	label.visible = false
@@ -86,6 +83,7 @@ func _on_input_event_girar(_viewport, event, _shape_idx):
 			$Area2D/frente.hide()
 			
 			if chave_coletada:
+				Dados.chave_escritorio = true
 				$Area2D/semchave.show()
 				$Area2D/comchave.hide()
 				$Area2D/chave.hide()
@@ -117,9 +115,9 @@ func _on_input_event_chave(_viewport, event, _shape_idx):
 			$Area2D/chave.hide()
 			$Area2D/comchave.hide()
 			$Area2D/semchave.show()
-			falas.text = "Você pegou a chave!"
-			await get_tree().create_timer(2.0).timeout
-			falas.text = "Agora posso usar esta chave em outro lugar..."
+			#falas.text = "Você pegou a chave!"
+			#await get_tree().create_timer(2.0).timeout
+			#falas.text = "Agora posso usar esta chave em outro lugar..."
 		
 		# Reativa a verificação global após um pequeno delay
 		await get_tree().create_timer(0.1).timeout

@@ -2,24 +2,31 @@ extends Node2D
 
 @onready var scene: String = " "
 @onready var hover_label = $Label
+@onready var hover_falas = $Labelfalas
 @onready var quadro: PackedScene = preload("res://objetos/scene/quadro.tscn")
 @onready var luz = $corredorluz2
 @export var inimigo_cena: PackedScene = preload("res://cenas/inimigo.tscn")
 var inimigo_instancia: Node2D
 @onready var inimigos_node = $Inimigos
 
+var inimigo_timer: Timer  # Timer para controlar o tempo do inimigo
+var inimigos_spawnados: int = 0  # Contador de inimigos
+const MAX_INIMIGOS = 4  # Quantos inimigos devem aparecer
 
 func _ready():
+	inimigos_node.visible = true
+	inimigos_spawnados = 0
+
 	piscar_luz()
 	
 	if hover_label:
 		hover_label.visible = false
+	
 	$recepcao.hide()
 	$escritorio.mouse_entered.connect(_on_mouse_entered_escritorio)
 	$escritorio.mouse_exited.connect(_on_mouse_exited_escritorio)
 	$escritorio.input_event.connect(_on_input_event_escritorio)
 
-	
 	$SalaControle.mouse_entered.connect(_on_mouse_entered_SalaControl)
 	$SalaControle.mouse_exited.connect(_on_mouse_exited_SalaControl)
 	$SalaControle.input_event.connect(_on_input_event_control)
@@ -28,85 +35,163 @@ func _ready():
 	$quadro.mouse_exited.connect(_on_mouse_exited_quadro)
 	$quadro.input_event.connect(_on_input_event_quadro)
 	
-	#for inimigo in $inimigos.get_children():
-		#if inimigo.has_signal("inimigo_removido"):
-			#inimigo.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
-	
 	if Dados.gravador == true:
 		$recepcao.show()
 		$recepcao.mouse_entered.connect(_on_mouse_entered_recepcao)
 		$recepcao.mouse_exited.connect(_on_mouse_exited_recepcao)
 		$recepcao.input_event.connect(_on_input_event_recepcao)
+		
+		# Spawna o primeiro inimigo
 		spawnar_inimigo()
-		
-		
-		
+
+
 func spawnar_inimigo():
-	# Remove instância anterior se ainda existir
+	# Verifica se já atingiu o máximo
+	if inimigos_spawnados >= MAX_INIMIGOS:
+		print("Todos os inimigos já apareceram.")
+		return
+	
+	# Remove instância anterior
 	if is_instance_valid(inimigo_instancia):
 		inimigo_instancia.queue_free()
 
-	# Cria uma nova instância do inimigo
+	# Cria nova instância
 	inimigo_instancia = inimigo_cena.instantiate()
 	inimigos_node.add_child(inimigo_instancia)
 
-	# Define posição visível de teste
-	inimigo_instancia.position = Vector2(200, 200)
-	
-	# Ou, se quiser usar posição aleatória depois:
-	# var limite_x = 1024
-	# var limite_y = 600
-	# inimigo_instancia.position = Vector2(
-	#     randf_range(0, limite_x),
-	#     randf_range(0, limite_y)
-	# )
+	# Visibilidade e frente
+	inimigo_instancia.visible = true
+	inimigo_instancia.z_index = 999
+	inimigo_instancia.scale = Vector2(1,1)
+	inimigo_instancia.modulate = Color(1,1,1,1)
 
-	# Conecta o sinal
-	inimigo_instancia.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
+	# Posição aleatória dentro do viewport
+	var viewport_rect = get_viewport().get_visible_rect()
+	inimigo_instancia.position = Vector2(
+		randf_range(100, viewport_rect.size.x - 100),
+		randf_range(100, viewport_rect.size.y - 100)
+	)
+
+	# Roda animação
+	var sprite = inimigo_instancia.get_node_or_null("AnimatedSprite2D")
+	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
+		sprite.play("idle")
+
+	# Conecta clique
+	var area = inimigo_instancia.get_node_or_null("Area2D")
+	if area and area.has_signal("input_event"):
+		area.connect("input_event", Callable(self, "_on_inimigo_clicado"))
+
+	# Timer de 5 segundos
+	if inimigo_timer == null:
+		inimigo_timer = Timer.new()
+		add_child(inimigo_timer)
+		inimigo_timer.one_shot = true
+		inimigo_timer.timeout.connect(_on_tempo_esgotado)
+
+	inimigo_timer.start(5.0)
+
+	inimigos_spawnados += 1  # Conta esse spawn
+	print("Spawnou inimigo", inimigos_spawnados, "em:", inimigo_instancia.position)
 
 
-	# Conecta o sinal "inimigo_removido" da instância
-	inimigo_instancia.connect("inimigo_removido", Callable(self, "_on_inimigo_removido"))
+func _on_inimigo_clicado(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		inimigo_timer.stop()
+		if is_instance_valid(inimigo_instancia):
+			inimigo_instancia.queue_free()
+		# Spawn do próximo inimigo só se não tiver atingido o limite
+		if inimigos_spawnados < MAX_INIMIGOS:
+			await get_tree().create_timer(0.5).timeout
+			spawnar_inimigo()
+		else:
+			print("Todos os inimigos já clicados.")
 
-func _on_inimigo_removido():
-	# Espera um pouco antes de spawnar outro (opcional)
-	await get_tree().create_timer(0.5).timeout
-	spawnar_inimigo()
+
+func _on_tempo_esgotado():
+	print("Tempo acabou! Reiniciando jogo...")
+	get_tree().change_scene_to_file("res://cenas/levels/quarto1.tscn")
 
 
+# -----------------------------
+# Recepção
+# -----------------------------
 func _on_input_event_recepcao(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Dados.chave_control == true:
-			
-			get_tree().change_scene_to_file("res://cenas/levels/código.tscn")
-		else :
+			get_tree().change_scene_to_file("res://cenas/levels/codigo.tscn")
+		else:
 			hover_label.text = "A porta está trancada."
-	
+
 func _on_mouse_exited_recepcao():
 	if hover_label:
 		hover_label.visible = false
+
 func _on_mouse_entered_recepcao():
 	if hover_label:
 		hover_label.visible = true
-		hover_label.text = "ir para recepcao"
+		hover_label.text = "ir para recepção"
 
+
+# -----------------------------
+# Quadro
+# -----------------------------
 func _on_mouse_entered_quadro():
 	if hover_label:
 		hover_label.visible = true
 		hover_label.text = "Um quadro."
+		await get_tree().create_timer(2).timeout
+		hover_label.text = "Apesar do rosto estar borrado, ele não é estranho."
 
+func _on_mouse_exited_quadro():
+	if hover_label:
+		hover_label.visible = false
+func _on_input_event_quadro(_viewport, event, _shape_idx) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var instancia = quadro.instantiate()
+		add_child(instancia)
+		
+		# Mostra fala normal
+		hover_falas.visible = true
+		hover_falas.text = "Um quadro..."
+		await get_tree().create_timer(2).timeout
+		hover_falas.text = "Apesar do rosto estar borrado, ele não é estranho."
+		
+		# Marca a chave como coletada e mostra aviso de inventário
+		if not Dados.chave_escritorio:
+			Dados.chave_escritorio = true
+			hover_label.visible = true
+			hover_label.text = "O item está no seu inventário"
+			print("eu funciono")  # debug
+			await get_tree().create_timer(3).timeout
+			hover_label.visible = false
+
+	
+
+# -----------------------------
+# Sala de Controle
+# -----------------------------
 func _on_mouse_entered_SalaControl():
 	if hover_label:
 		hover_label.visible = true
 		hover_label.text = "Sala de Controle"
 
-func _on_mouse_exited_quadro():
-	if hover_label:
-		hover_label.visible = false
-
 func _on_mouse_exited_SalaControl():
 	if hover_label:
 		hover_label.visible = false
+
+func _on_input_event_control(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if Dados.chave_control == true:
+			scene = "res://cenas/levels/sala_control.tscn"
+			get_tree().change_scene_to_file(scene)
+		else:
+			hover_label.text = "A porta está trancada."
+
+
+# -----------------------------
+# Escritório
+# -----------------------------
 func _on_mouse_entered_escritorio():
 	if hover_label:
 		hover_label.visible = true
@@ -115,48 +200,30 @@ func _on_mouse_entered_escritorio():
 func _on_mouse_exited_escritorio():
 	if hover_label:
 		hover_label.visible = false
-	
+
 func _on_input_event_escritorio(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Dados.chave_escritorio == true:
-			
 			scene = "res://cenas/levels/escritorio.tscn"
-			get_tree().change_scene_to_file("res://cenas/levels/escritorio.tscn")
+			get_tree().change_scene_to_file(scene)
 		else:
-			hover_label.text = "está trancada"
-	
-func _on_input_event_quadro(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var instancia = quadro.instantiate()
-		add_child(instancia)
-		
-	
-func _on_input_event_control(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if Dados.chave_control == true:
-			
-			scene = "res://cenas/levels/sala_control.tscn"
-			get_tree().change_scene_to_file("res://cenas/levels/sala_control.tscn")
-		else :
-			hover_label.text = "A porta está trancada."
+			hover_label.text = "Está trancada"
+
+
+# -----------------------------
+# Luz piscando
+# -----------------------------
 func piscar_luz():
-	# Inicia uma corrotina para piscar a luz por 3 segundos
 	piscar_luz_corrotina()
 
 func piscar_luz_corrotina() -> void:
-	# Luz piscará durante 3 segundos (ou 6 ciclos de 0.5s)
 	var tempo_total = 3.0
 	var tempo_passado = 0.0
 	var intervalo = 0.5
 
 	while tempo_passado < tempo_total:
-		luz.visible = not luz.visible  # Alterna visibilidade da luz
+		luz.visible = not luz.visible
 		await get_tree().create_timer(intervalo).timeout
 		tempo_passado += intervalo
 
-	# Depois de piscar, deixar a luz acesa
 	luz.visible = true
-
-
-
-	
