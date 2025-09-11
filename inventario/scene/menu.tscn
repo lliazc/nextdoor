@@ -1,0 +1,117 @@
+[gd_scene load_steps=12 format=3 uid="uid://brl5t25mf4n75"]
+
+[ext_resource type="Texture2D" uid="uid://dp552g1jadcai" path="res://cenas/Recepção fase 5 (1).png" id="1_ktn08"]
+[ext_resource type="Script" uid="uid://btunjwk8waii8" path="res://scripts/menu.gd" id="1_ouvjf"]
+[ext_resource type="Texture2D" uid="uid://dv500sj7xwxdq" path="res://objetos/img/pixil-frame-0 (7).png" id="2_fglyh"]
+[ext_resource type="Texture2D" uid="uid://bsfqmoqk1jm5p" path="res://cenas/Início.png" id="4_q3hg0"]
+[ext_resource type="Texture2D" uid="uid://drlt5kowfwrbm" path="res://cenas/Créditos.png" id="5_g7b7m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm3oy"]
+size = Vector2(474.5, 479)
+
+[sub_resource type="Animation" id="Animation_ouvjf"]
+resource_name = "inicio"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/luz2:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.633333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_q3hg0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/luz2:enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g7b7m"]
+_data = {
+&"RESET": SubResource("Animation_q3hg0"),
+&"inicio": SubResource("Animation_ouvjf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa26g"]
+size = Vector2(1499.5, 579)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ja42g"]
+size = Vector2(1645, 362)
+
+[node name="Menu" type="Node2D"]
+script = ExtResource("1_ouvjf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(966.5, 537)
+scale = Vector2(1.05716, 1.05469)
+texture = ExtResource("1_ktn08")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(874, 581)
+shape = SubResource("RectangleShape2D_fm3oy")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="luz" type="PointLight2D" parent="Node2D"]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("2_fglyh")
+
+[node name="luz2" type="PointLight2D" parent="Node2D"]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("2_fglyh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_g7b7m")
+}
+autoplay = "inicio"
+
+[node name="inicio" type="Area2D" parent="."]
+
+[node name="Início" type="Sprite2D" parent="inicio"]
+position = Vector2(1373.6, 423.96)
+scale = Vector2(0.178126, 0.178126)
+texture = ExtResource("4_q3hg0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inicio"]
+position = Vector2(1384.85, 423.46)
+scale = Vector2(0.178126, 0.178126)
+shape = SubResource("RectangleShape2D_sa26g")
+
+[node name="creditos" type="Area2D" parent="."]
+
+[node name="Créditos" type="Sprite2D" parent="creditos"]
+position = Vector2(1411.47, 657.889)
+scale = Vector2(0.194239, 0.194239)
+texture = ExtResource("5_g7b7m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="creditos"]
+position = Vector2(1395.97, 654.889)
+scale = Vector2(0.194239, 0.194239)
+shape = SubResource("RectangleShape2D_ja42g")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0

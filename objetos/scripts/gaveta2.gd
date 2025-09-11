@@ -4,6 +4,12 @@ extends Area2D
 @onready var collision_shape = $CollisionShape2D  # Referência direta ao CollisionShape2D
 @onready var hover_label = $Label
 func _ready():
+	if Dados.codfase1:
+		$papel.hide()
+	else:
+		$papel.show()
+	if Dados.chave_quarto:
+		$chave.hide()
 	if gaveta:
 		gaveta.visible = true
 
@@ -11,14 +17,21 @@ func _ready():
 		hover_label.visible = false
 	$papel.mouse_entered.connect(_on_mouse_entered_papel)
 	$papel.mouse_exited.connect(_on_mouse_exited_papel)
-
+	$papel.input_event.connect(_on_input_event_papel)
 	
 	$remedios.mouse_entered.connect(_on_mouse_entered_remedios)
 	$remedios.mouse_exited.connect(_on_mouse_exited_remedios)
 	
 	$chave.mouse_entered.connect(_on_mouse_entered_chave)
 	$chave.mouse_exited.connect(_on_mouse_exited_chave)
-
+	
+	if Dados.repeticao >=2:
+		$papel.hide()
+		
+func _on_input_event_papel(_viewport, event, _shape_idx):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		Dados.codfase1 = true  # Ou outra variável que precise setar
+		$papel.hide()  # Esconde o papel após clicar
 
 func _on_mouse_entered_chave():
 	if hover_label:
@@ -72,4 +85,8 @@ func _input(event):
 
 func _fechar_gaveta():
 	# Volta para a cena anterior
-	get_tree().change_scene_to_file("res://cenas/levels/quarto1.tscn")
+	if Dados.repeticao >=2:
+		print(Dados.repeticao)
+		get_tree().change_scene_to_file("res://inventario/scene/quarto_2.tscn")
+	elif Dados.repeticao == 1:
+		get_tree().change_scene_to_file("res://cenas/levels/quarto1.tscn")

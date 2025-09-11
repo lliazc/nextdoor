@@ -16,3 +16,6 @@ func verificar_codigo(texto_digitado = ""):
 
 	if texto_digitado == codigo_correto:
 		get_tree().change_scene_to_file("res://cenas/cena_final.tscn")
+	else:
+		Dados.repeticao += 1
+		get_tree().change_scene_to_file("res://inventario/scene/quarto_2.tscn")

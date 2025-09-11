@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b7g5tdwv3hoxt"]
+
+[ext_resource type="Texture2D" uid="uid://cfdvadeuedipa" path="res://inventario/Código fase 4.png" id="1_o8lhh"]
+[ext_resource type="Script" uid="uid://r3mb5inambuo" path="res://inventario/scripts/item_arrastavel.gd" id="1_ri1hg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ri1hg"]
+size = Vector2(52.5, 64)
+
+[node name="codigof4" type="Node2D"]
+
+[node name="codigof4" type="Area2D" parent="."]
+script = ExtResource("1_ri1hg")
+
+[node name="CódigoFase4" type="Sprite2D" parent="codigof4"]
+position = Vector2(1146.08, 564.168)
+scale = Vector2(0.785497, 0.785497)
+texture = ExtResource("1_o8lhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="codigof4"]
+position = Vector2(1146.83, 562.168)
+scale = Vector2(13.9304, 13.9304)
+shape = SubResource("RectangleShape2D_ri1hg")

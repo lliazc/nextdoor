@@ -12,7 +12,6 @@ func _ready():
 	
 	$Area2D/frente.show()
 	$Area2D/comchave.hide()
-	$Area2D/semchave.hide()
 	$Area2D/chave.hide()
 	
 	# Conecta os sinais
@@ -84,19 +83,17 @@ func _on_input_event_girar(_viewport, event, _shape_idx):
 			
 			if chave_coletada:
 				Dados.chave_escritorio = true
-				$Area2D/semchave.show()
-				$Area2D/comchave.hide()
+				$Area2D/comchave.show()
 				$Area2D/chave.hide()
 			else:
 				$Area2D/comchave.show()
-				$Area2D/semchave.hide()
 				$Area2D/chave.show()
 				
 			quadro_girado = true			
 		else:
 			$Area2D/frente.show()
 			$Area2D/comchave.hide()
-			$Area2D/semchave.hide()
+
 			$Area2D/chave.hide()
 			quadro_girado = false
 		
@@ -113,8 +110,8 @@ func _on_input_event_chave(_viewport, event, _shape_idx):
 			chave_coletada = true
 			Dados.chave_escritorio = true
 			$Area2D/chave.hide()
-			$Area2D/comchave.hide()
-			$Area2D/semchave.show()
+			$Area2D/comchave.show()
+
 			#falas.text = "Você pegou a chave!"
 			#await get_tree().create_timer(2.0).timeout
 			#falas.text = "Agora posso usar esta chave em outro lugar..."

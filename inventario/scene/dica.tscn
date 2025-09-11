@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsmcfeqki8y82"]
+
+[ext_resource type="Texture2D" uid="uid://dyof45op4ckdu" path="res://objetos/img/Dica para a receita fase 3.png" id="1_42ag5"]
+[ext_resource type="Script" uid="uid://r3mb5inambuo" path="res://inventario/scripts/item_arrastavel.gd" id="1_jtmdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtmdd"]
+size = Vector2(832, 376.25)
+
+[node name="Dica" type="Node2D"]
+
+[node name="dica" type="Area2D" parent="."]
+script = ExtResource("1_jtmdd")
+
+[node name="Sprite2D" type="Sprite2D" parent="dica"]
+position = Vector2(952.889, 525.5)
+scale = Vector2(0.24213, 0.24213)
+texture = ExtResource("1_42ag5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+position = Vector2(967, 532.125)
+shape = SubResource("RectangleShape2D_jtmdd")

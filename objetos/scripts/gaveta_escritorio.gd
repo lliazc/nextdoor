@@ -7,6 +7,9 @@ func _ready() -> void:
 	$areagaveta/chave_control.mouse_exited.connect(_on_mouse_exited)
 	$areagaveta/chave_control.input_event.connect(_on_input_event_chave)
 	
+	if Dados.chave_control:
+		$areagaveta/chave_control.hide()
+	
 	# Habilitar processamento de input para detectar cliques fora
 	set_process_input(true)
 

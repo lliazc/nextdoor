@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkh1q1drpa5s"
-path="res://.godot/imported/quarto1.png-276e810f0e90b1d120d195a28493afb4.ctex"
+uid="uid://btrbufqfvcqjf"
+path="res://.godot/imported/Mala fase 1.png-2b2a556c74b5717c8f37991cb2c4e7f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cenarios/quarto1.png"
-dest_files=["res://.godot/imported/quarto1.png-276e810f0e90b1d120d195a28493afb4.ctex"]
+source_file="res://cenarios/Mala fase 1.png"
+dest_files=["res://.godot/imported/Mala fase 1.png-2b2a556c74b5717c8f37991cb2c4e7f6.ctex"]
 
 [params]
 

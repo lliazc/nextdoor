@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://x7wot5i8e2ss"]
+
+[ext_resource type="Script" uid="uid://r3mb5inambuo" path="res://inventario/scripts/item_arrastavel.gd" id="1_6iu4r"]
+[ext_resource type="Texture2D" uid="uid://ks0bxh7vcu01" path="res://objetos/img/Código fase 3 (1).png" id="2_33yxb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p48ev"]
+size = Vector2(545, 907)
+
+[node name="codigo3" type="Node2D"]
+
+[node name="codigo3" type="Area2D" parent="."]
+script = ExtResource("1_6iu4r")
+
+[node name="Sprite2D" type="Sprite2D" parent="codigo3"]
+position = Vector2(949, 535)
+rotation = 0.00595275
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_33yxb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="codigo3"]
+position = Vector2(944.5, 544)
+shape = SubResource("RectangleShape2D_p48ev")

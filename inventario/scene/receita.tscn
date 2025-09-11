@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj6n6rk6ti85q"]
+
+[ext_resource type="Script" uid="uid://r3mb5inambuo" path="res://inventario/scripts/item_arrastavel.gd" id="1_natlj"]
+[ext_resource type="Texture2D" uid="uid://dqtx0tw4yyrur" path="res://objetos/img/Receita fase 3.png" id="2_verox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7sbt"]
+size = Vector2(1057.96, 1902.5)
+
+[node name="Receita" type="Node2D"]
+
+[node name="receita" type="Area2D" parent="."]
+position = Vector2(-2, -7)
+scale = Vector2(2, 2)
+script = ExtResource("1_natlj")
+
+[node name="Sprite2D" type="Sprite2D" parent="receita"]
+position = Vector2(361.433, 209.994)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_verox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
+position = Vector2(359, 216.5)
+scale = Vector2(0.2, 0.2)
+shape = SubResource("RectangleShape2D_a7sbt")

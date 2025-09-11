@@ -57,6 +57,7 @@ func _on_mouse_exited_codigo():
 func _on_input_event_codigo(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Dados.codfase3 = true  # CORRIGIDO: = em vez de ==
+		$codigof3.hide()
 		mostrando_texto_longo = true
 		hover_label.visible = true
 		hover_label.text = "O item está no seu inventário."
@@ -67,6 +68,7 @@ func _on_input_event_codigo(_viewport, event, _shape_idx):
 func _on_input_event_laudo(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Dados.diag = true  # CORRIGIDO: = em vez de ==
+		$laudo.hide()
 		mostrando_texto_longo = true
 		hover_label.visible = true
 		hover_label.text = "O item está no seu inventário. Aperte 'seta para cima' para conseguir visualizar."

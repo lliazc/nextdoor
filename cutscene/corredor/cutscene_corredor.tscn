@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtkly10qo2j7i" path="res://cutscene/corredor/scrip/cutscene_corredor.gd" id="1_dmwaq"]
 [ext_resource type="Texture2D" uid="uid://3hlae533ceu5" path="res://objetos/img/pixilart-sprite (2).png" id="1_m7d1f"]
-[ext_resource type="Texture2D" uid="uid://dknq2lio4xt" path="res://cenarios/Corredor fase 2.png" id="2_m8n7n"]
+[ext_resource type="Texture2D" uid="uid://cox8022n833o3" path="res://cenarios/Corredor fase 2 com quadro.png" id="2_dmwaq"]
 [ext_resource type="Texture2D" uid="uid://dv500sj7xwxdq" path="res://objetos/img/pixil-frame-0 (7).png" id="3_f85ht"]
 
 [sub_resource type="Animation" id="Animation_f85ht"]
@@ -421,16 +421,17 @@ animations = [{
 [node name="cutscene_corredor" type="Node2D"]
 script = ExtResource("1_dmwaq")
 
+[node name="Corredor2" type="Sprite2D" parent="."]
+position = Vector2(962.501, 539.499)
+scale = Vector2(1.02367, 1.06152)
+texture = ExtResource("2_dmwaq")
+region_rect = Rect2(679.5, 427, 200.5, 58)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_dmwaq")
 }
 autoplay = "new"
-
-[node name="Corredor" type="Sprite2D" parent="."]
-position = Vector2(962.501, 539.499)
-scale = Vector2(1.26367, 1.06152)
-texture = ExtResource("2_m8n7n")
 
 [node name="Node2D" type="Node2D" parent="."]
 

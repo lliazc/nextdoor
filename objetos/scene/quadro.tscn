@@ -1,16 +1,16 @@
 [gd_scene load_steps=10 format=3 uid="uid://bmtoxxgmexfi7"]
 
 [ext_resource type="Script" uid="uid://btv3p6vcvy17w" path="res://objetos/scripts/quadro.gd" id="1_2cw7s"]
-[ext_resource type="Texture2D" uid="uid://dqetoi8s8kp8d" path="res://objetos/img/Quadro de frente fase 2 (1).png" id="2_2cw7s"]
-[ext_resource type="Texture2D" uid="uid://cdv1p1s0uisme" path="res://objetos/img/Quadro com chave fase 2 (1).png" id="3_fntk5"]
-[ext_resource type="Texture2D" uid="uid://ln7cdea0oouo" path="res://objetos/img/Quadro sem chave fase 2 (1).png" id="4_68yd8"]
-[ext_resource type="Texture2D" uid="uid://cxd82eor7hstu" path="res://objetos/controles/arrow-computer-icons-curve-rotation-clip-art-rotating-arrow-5d40bb9d17dd90044f06c5ab2a48a736.png" id="5_fntk5"]
+[ext_resource type="Texture2D" uid="uid://capapas35fylu" path="res://objetos/img/Quadro fase 2.png" id="2_2cw7s"]
+[ext_resource type="Texture2D" uid="uid://cyb4pcp6285k" path="res://objetos/img/Atras do quadro fase 2.png" id="3_fntk5"]
+[ext_resource type="Texture2D" uid="uid://cbulcpwgi8v3n" path="res://objetos/img/Seta redonda.png" id="4_68yd8"]
+[ext_resource type="Texture2D" uid="uid://bhsofvchwu5ed" path="res://objetos/img/Chave quadro fase 2.png" id="5_s783m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qyxf"]
 size = Vector2(698, 687)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fntk5"]
-size = Vector2(361.866, 526.896)
+size = Vector2(549.024, 526.896)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2cw7s"]
 font_size = 21
@@ -36,19 +36,14 @@ position = Vector2(891, 525.5)
 shape = SubResource("RectangleShape2D_2qyxf")
 
 [node name="frente" type="Sprite2D" parent="Area2D"]
-position = Vector2(954.5, 541)
-scale = Vector2(3.11275, 2.62745)
+position = Vector2(931.139, 526.014)
+scale = Vector2(1.31339, 1.10863)
 texture = ExtResource("2_2cw7s")
 
 [node name="comchave" type="Sprite2D" parent="Area2D"]
-position = Vector2(1209.5, 574)
-scale = Vector2(3.37087, 3.024)
+position = Vector2(931.165, 528.832)
+scale = Vector2(1.31562, 1.1066)
 texture = ExtResource("3_fntk5")
-
-[node name="semchave" type="Sprite2D" parent="Area2D"]
-position = Vector2(1216, 576.5)
-scale = Vector2(3.37237, 3.04267)
-texture = ExtResource("4_68yd8")
 
 [node name="girar" type="Area2D" parent="Area2D"]
 position = Vector2(1910.42, 1109.84)
@@ -57,17 +52,25 @@ scale = Vector2(0.275018, 0.386264)
 skew = 9.81092e-05
 
 [node name="sprite2d" type="Sprite2D" parent="Area2D/girar"]
-texture = ExtResource("5_fntk5")
+position = Vector2(-92.5252, -88.593)
+scale = Vector2(0.58794, 0.58794)
+texture = ExtResource("4_68yd8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/girar"]
 z_index = 2
-position = Vector2(-57.0898, -50.0689)
+position = Vector2(-150.668, -50.0688)
+scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_fntk5")
 
 [node name="chave" type="Area2D" parent="Area2D"]
 
+[node name="ChaveQuadroFase2" type="Sprite2D" parent="Area2D/chave"]
+position = Vector2(869.861, 577.119)
+scale = Vector2(0.64885, 0.64885)
+texture = ExtResource("5_s783m")
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D/chave"]
-polygon = PackedVector2Array(794, 619, 819, 628, 819, 678, 819, 741, 781, 732, 781, 710, 806, 710)
+polygon = PackedVector2Array(746.961, 648.418, 792.024, 634.965, 800.217, 687.43, 819, 741, 812.507, 734.515, 781, 710, 763.347, 696.847)
 
 [node name="Label" type="Label" parent="Area2D"]
 offset_left = -309.0

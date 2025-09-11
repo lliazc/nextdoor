@@ -21,8 +21,9 @@ func _ready():
 	
 func _on_input_event_papel(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		hover_label.text = "Você encontrou um papel... com símbolos estranhos"
+		hover_label.text = "O item está no seu inventário"
 		Dados.codfase1 = true
+		$papel.hide()
 
 func _on_mouse_entered_fotos():
 	if hover_label:

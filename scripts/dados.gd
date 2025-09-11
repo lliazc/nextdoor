@@ -1,6 +1,7 @@
 extends Node
 
 # Suas variáveis existentes
+var repeticao = 1
 var chave_quarto = false
 var chave_escritorio = false
 var chave_control = false
@@ -11,7 +12,25 @@ var diag = false
 var tradutor = false
 var gravador = false
 var codfase3 = false
+var visao1 = true
+var codigof4 = false
 var senha = "esquizofrênia" 
+
+func free() -> void:
+	if repeticao >=2:
+		resetar_itens()
+
+func resetar_itens():
+	chave_quarto = false
+	chave_escritorio = false
+	chave_control = false
+	codfase1 = false
+	dica = false
+	receitaf3 = false
+	diag = false
+	tradutor = false
+	gravador = false
+	codfase3 = false
 
 
 # Variáveis para controle do inventário
