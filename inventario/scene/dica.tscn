@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsmcfeqki8y82"]
+
+[ext_resource type="Texture2D" uid="uid://cnp5cn0n1r1wl" path="res://objetos/img/Dica fase 3.png" id="1_42ag5"]
+[ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_jtmdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtmdd"]
+size = Vector2(832, 376.25)
+
+[node name="Dica" type="Node2D"]
+
+[node name="dica" type="Area2D" parent="."]
+script = ExtResource("1_jtmdd")
+
+[node name="Sprite2D" type="Sprite2D" parent="dica"]
+position = Vector2(952.889, 525.5)
+scale = Vector2(0.24213, 0.24213)
+texture = ExtResource("1_42ag5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+position = Vector2(967, 532.125)
+shape = SubResource("RectangleShape2D_jtmdd")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1970.0
+offset_bottom = 1143.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

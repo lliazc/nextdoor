@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://hjosfkr31wrw"]
+
+[ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_dcbov"]
+[ext_resource type="Texture2D" uid="uid://c6l1ubagau1jp" path="res://objetos/img/Laudo fase 3 (1) (1).png" id="2_yq6ls"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8mu2"]
+size = Vector2(557.375, 952.5)
+
+[node name="Diagnostico" type="Node2D"]
+
+[node name="diagnostico" type="Area2D" parent="."]
+script = ExtResource("1_dcbov")
+
+[node name="Sprite2D" type="Sprite2D" parent="diagnostico"]
+position = Vector2(1064, 547)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_yq6ls")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="diagnostico"]
+position = Vector2(1061, 564)
+shape = SubResource("RectangleShape2D_x8mu2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1970.0
+offset_bottom = 1143.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

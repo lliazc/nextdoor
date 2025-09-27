@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://nmabm0rnn8qh"]
+
+[ext_resource type="Script" uid="uid://c1q7tct3vw4s" path="res://objetos/scripts/quadro.gd" id="1_2cw7s"]
+[ext_resource type="Texture2D" uid="uid://b1ot7nkpgu3sk" path="res://objetos/img/Quadro fase 2 (1).png" id="2_ol6xr"]
+[ext_resource type="Texture2D" uid="uid://c7hpuse0qdjw0" path="res://objetos/img/Atras do quadro fase 2 (1).png" id="3_2cw7s"]
+[ext_resource type="Texture2D" uid="uid://cevc2j2f7v7im" path="res://objetos/img/Seta redonda (1).png" id="4_2cw7s"]
+[ext_resource type="Texture2D" uid="uid://cquh1ff4gpqer" path="res://objetos/img/Chave quadro fase 2 (1).png" id="4_fntk5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qyxf"]
+size = Vector2(698, 687)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fntk5"]
+size = Vector2(549.024, 526.896)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2cw7s"]
+font_size = 21
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.807843)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fntk5"]
+font_size = 25
+font_color = Color(1, 0.823529, 0, 1)
+
+[node name="quadro" type="Node2D"]
+script = ExtResource("1_2cw7s")
+metadata/_edit_horizontal_guides_ = [186.0, 182.0, 885.0]
+metadata/_edit_vertical_guides_ = [1259.0, 507.0]
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(230, 144)
+scale = Vector2(0.732301, 0.743348)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 1
+position = Vector2(891, 525.5)
+shape = SubResource("RectangleShape2D_2qyxf")
+
+[node name="frente" type="Sprite2D" parent="Area2D"]
+position = Vector2(931.139, 526.014)
+scale = Vector2(1.31339, 1.10863)
+texture = ExtResource("2_ol6xr")
+
+[node name="comchave" type="Sprite2D" parent="Area2D"]
+position = Vector2(931.165, 528.832)
+scale = Vector2(1.31562, 1.1066)
+texture = ExtResource("3_2cw7s")
+
+[node name="girar" type="Area2D" parent="Area2D"]
+position = Vector2(1910.42, 1109.84)
+rotation = 1.56747
+scale = Vector2(0.275018, 0.386264)
+skew = 9.81092e-05
+
+[node name="sprite2d" type="Sprite2D" parent="Area2D/girar"]
+position = Vector2(-92.5252, -88.593)
+scale = Vector2(0.58794, 0.58794)
+texture = ExtResource("4_2cw7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/girar"]
+z_index = 2
+position = Vector2(-150.668, -50.0688)
+shape = SubResource("RectangleShape2D_fntk5")
+
+[node name="chave" type="Area2D" parent="Area2D"]
+
+[node name="ChaveQuadroFase2" type="Sprite2D" parent="Area2D/chave"]
+position = Vector2(869.861, 577.119)
+scale = Vector2(0.64885, 0.64885)
+texture = ExtResource("4_fntk5")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D/chave"]
+polygon = PackedVector2Array(746.961, 648.418, 792.024, 634.965, 800.217, 687.43, 819, 741, 812.507, 734.515, 781, 710, 763.347, 696.847)
+
+[node name="Label" type="Label" parent="Area2D"]
+offset_left = -308.616
+offset_top = -162.777
+offset_right = 2293.38
+offset_bottom = -99.777
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 21
+text = "Clique para interagir"
+label_settings = SubResource("LabelSettings_2cw7s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Labelfalas" type="Label" parent="Area2D"]
+offset_left = -300.0
+offset_top = 1044.0
+offset_right = 2289.0
+offset_bottom = 1124.0
+theme_override_font_sizes/font_size = 21
+label_settings = SubResource("LabelSettings_fntk5")
+horizontal_alignment = 1

@@ -1,0 +1,134 @@
+[gd_scene load_steps=6 format=3 uid="uid://dy0wxuh1t0icc"]
+
+[ext_resource type="Script" uid="uid://5hh06bmybp8u" path="res://inventario/scene/creditos.gd" id="1_dsbr5"]
+
+[sub_resource type="Animation" id="Animation_dsbr5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["
+
+Créditos"]
+}
+
+[sub_resource type="Animation" id="Animation_7j3nn"]
+resource_name = "fim."
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D/Label:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.59, 1.11, 1.6, 2.09, 2.6, 3.08, 3.59),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["
+
+Créditos", "
+
+Créditos
+Lívia Pereira - Programadora
+", "
+
+Créditos
+Lívia Pereira (lli - Programadora
+Sofia R. Coelho - Designer & Artista Principal 
+
+", "
+
+Créditos
+Lívia Pereira - Programadora
+Sofia R. Coelho - Designer 
+Gustavo Arthur - Designer
+", "
+
+Créditos
+Lívia Pereira - Programadora
+Sofia R. Coelho - Designer 
+Gustavo Arthur - Designer
+Eloah Tenório - Designer", "
+
+Créditos
+Lívia Pereira - Programadora
+Sofia R. Coelho - Designer 
+Gustavo Arthur - Designer
+Eloah Tenório - Designer
+Bryan Gabriel - Roteirista", "
+
+Créditos
+Lívia Pereira - Programadora
+Sofia R. Coelho - Designer 
+Gustavo Arthur - Designer
+Eloah Tenório - Designer
+Bryan Gabriel - Roteirista
+Myrella Fiaho - Roteirista ", "
+
+Créditos
+Lívia Pereira - Programadora
+Sofia R. Coelho - Designer 
+Gustavo Arthur - Designer
+Eloah Tenório - Designer
+Bryan Gabriel - Roteirista
+Myrella Fiaho - Roteirista 
+Thais Veneziano - Roteirista"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_utawm"]
+_data = {
+&"RESET": SubResource("Animation_dsbr5"),
+&"fim.": SubResource("Animation_7j3nn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_utawm"]
+size = Vector2(168, 76.5)
+
+[node name="creditos" type="Node2D"]
+script = ExtResource("1_dsbr5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1940.0
+offset_bottom = 1095.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_right = 1924.0
+offset_bottom = 1068.0
+theme_override_font_sizes/font_size = 20
+text = "
+
+Créditos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_utawm")
+}
+autoplay = "fim."
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Label" type="Label" parent="Area2D"]
+offset_left = 61.0
+offset_top = 867.0
+offset_right = 323.0
+offset_bottom = 940.0
+text = "Volte para o menu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(141, 884.75)
+shape = SubResource("RectangleShape2D_utawm")

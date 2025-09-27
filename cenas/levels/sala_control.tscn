@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0s6ycpk0otrr"]
+
+[ext_resource type="Script" uid="uid://beh4k5q80sa1q" path="res://scripts/sala_control.gd" id="1_mtdob"]
+[ext_resource type="Texture2D" uid="uid://bf02gvtgrqu0n" path="res://objetos/img/Sala de controle fase 4 sem papel (1).png" id="2_ejyx6"]
+[ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="3_y7kv7"]
+[ext_resource type="Texture2D" uid="uid://dvueq0kht307v" path="res://objetos/img/Papel fase 4 (1).png" id="4_bc31x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7kv7"]
+size = Vector2(181, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtdob"]
+size = Vector2(74, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_io676"]
+size = Vector2(55, 56)
+
+[node name="salaControl" type="Node2D"]
+script = ExtResource("1_mtdob")
+
+[node name="SalaControle" type="Sprite2D" parent="."]
+position = Vector2(971.079, 540.914)
+scale = Vector2(1.02925, 1.06836)
+texture = ExtResource("2_ejyx6")
+
+[node name="gaveta_control" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta_control"]
+position = Vector2(720.5, 885)
+shape = SubResource("RectangleShape2D_y7kv7")
+
+[node name="Label" type="Label" parent="."]
+offset_top = 969.0
+offset_right = 987.0
+offset_bottom = 992.0
+scale = Vector2(1.94553, 1.98758)
+horizontal_alignment = 1
+
+[node name="voltar" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="voltar"]
+position = Vector2(140, 869)
+shape = SubResource("RectangleShape2D_mtdob")
+
+[node name="ColorRect" type="ColorRect" parent="voltar"]
+offset_left = 122.0
+offset_top = 844.0
+offset_right = 162.0
+offset_bottom = 884.0
+
+[node name="corredorluz" type="PointLight2D" parent="."]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("3_y7kv7")
+
+[node name="corredorluz2" type="PointLight2D" parent="."]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("3_y7kv7")
+
+[node name="codigof4" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="codigof4"]
+position = Vector2(1163, 476)
+shape = SubResource("RectangleShape2D_io676")
+
+[node name="PapelFase4" type="Sprite2D" parent="codigof4"]
+position = Vector2(942, 542)
+texture = ExtResource("4_bc31x")

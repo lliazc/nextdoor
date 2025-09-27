@@ -1,0 +1,147 @@
+[gd_scene load_steps=16 format=3 uid="uid://oa76dkpjvoys"]
+
+[ext_resource type="Script" uid="uid://cr40w4oq73j81" path="res://scripts/escritorio.gd" id="1_gv4p7"]
+[ext_resource type="Texture2D" uid="uid://vgiyevina8mf" path="res://objetos/img/Escritório fase 3 sem papel (1).png" id="2_ahhrm"]
+[ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="3_amjak"]
+[ext_resource type="Texture2D" uid="uid://brtrdqffwq8xu" path="res://objetos/img/Papel dica fase 3 (1).png" id="3_q6hcv"]
+[ext_resource type="Texture2D" uid="uid://ctcvsvitrwapj" path="res://objetos/img/Papel receita fase 3 (1).png" id="4_6gycp"]
+[ext_resource type="Texture2D" uid="uid://cgswtolb2p8q1" path="res://objetos/img/Papel código fase 3 (1).png" id="5_p23qr"]
+[ext_resource type="Texture2D" uid="uid://b4hbm2q88r1gp" path="res://objetos/img/Seta (1).png" id="6_q6hcv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gv4p7"]
+size = Vector2(101, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amjak"]
+size = Vector2(91, 75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iffbx"]
+size = Vector2(59, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahhrm"]
+size = Vector2(81, 90.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6hcv"]
+size = Vector2(323, 116)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h3mv8"]
+size = Vector2(101, 107)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fab3u"]
+size = Vector2(90, 91)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gycp"]
+size = Vector2(132, 94)
+
+[node name="escritorio" type="Node2D"]
+script = ExtResource("1_gv4p7")
+metadata/_edit_vertical_guides_ = [944.0]
+metadata/_edit_horizontal_guides_ = [925.0]
+
+[node name="Escritorio" type="Sprite2D" parent="."]
+position = Vector2(962, 538.5)
+scale = Vector2(1.01763, 1.07324)
+texture = ExtResource("2_ahhrm")
+
+[node name="papel" type="Area2D" parent="."]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="papel"]
+position = Vector2(598.5, 350.5)
+shape = SubResource("RectangleShape2D_gv4p7")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="papel"]
+position = Vector2(562.5, 463.5)
+shape = SubResource("RectangleShape2D_amjak")
+
+[node name="dica" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+position = Vector2(621.5, 511.5)
+shape = SubResource("RectangleShape2D_iffbx")
+
+[node name="PapelDicaFase3" type="Sprite2D" parent="dica"]
+position = Vector2(956, 536)
+texture = ExtResource("3_q6hcv")
+
+[node name="receita" type="Area2D" parent="."]
+position = Vector2(6, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
+z_index = 1
+position = Vector2(431, 484)
+shape = SubResource("RectangleShape2D_ahhrm")
+
+[node name="Label" type="Label" parent="receita/CollisionShape2D"]
+offset_left = 823.0
+offset_top = 979.0
+offset_right = 1079.0
+offset_bottom = 1042.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 21
+text = "Clique par interagir
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PapelReceitaFase3" type="Sprite2D" parent="receita"]
+position = Vector2(956, 533)
+texture = ExtResource("4_6gycp")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -3.0
+offset_top = 998.0
+offset_right = 1920.0
+offset_bottom = 1028.0
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+
+[node name="gaveta_escritorio" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta_escritorio"]
+position = Vector2(1444.5, 770)
+shape = SubResource("RectangleShape2D_q6hcv")
+
+[node name="laudo" type="Area2D" parent="."]
+
+[node name="PapelCódigoFase3" type="Sprite2D" parent="laudo"]
+position = Vector2(1064, 578)
+texture = ExtResource("5_p23qr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="laudo"]
+position = Vector2(808, 494)
+shape = SubResource("RectangleShape2D_h3mv8")
+
+[node name="codigof3" type="Area2D" parent="."]
+
+[node name="PapelCódigoFase3" type="Sprite2D" parent="codigof3"]
+position = Vector2(953, 539)
+texture = ExtResource("5_p23qr")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="codigof3"]
+position = Vector2(691, 459)
+shape = SubResource("RectangleShape2D_fab3u")
+
+[node name="voltar" type="Area2D" parent="."]
+
+[node name="Seta" type="Sprite2D" parent="voltar"]
+position = Vector2(172, 865)
+rotation = 3.14159
+scale = Vector2(0.120218, -0.125227)
+texture = ExtResource("6_q6hcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="voltar"]
+position = Vector2(169, 855)
+shape = SubResource("RectangleShape2D_6gycp")
+
+[node name="corredorluz" type="PointLight2D" parent="."]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("3_amjak")
+
+[node name="corredorluz2" type="PointLight2D" parent="."]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("3_amjak")

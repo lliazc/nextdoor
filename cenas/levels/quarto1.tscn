@@ -1,0 +1,102 @@
+[gd_scene load_steps=12 format=3 uid="uid://g80w45tqswn2"]
+
+[ext_resource type="Script" uid="uid://cxv1lhljp2skr" path="res://scripts/quarto_1.gd" id="1_85lka"]
+[ext_resource type="Texture2D" uid="uid://buc83goar5aei" path="res://objetos/img/Quarto fase 1 (1).png" id="2_6omrf"]
+[ext_resource type="Script" uid="uid://pa6hn15hg07s" path="res://scripts/obje_quarto/porta.gd" id="3_4nd5g"]
+[ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="4_2b215"]
+[ext_resource type="Script" uid="uid://d6iqkwhb07hn" path="res://scripts/obje_quarto/mala.gd" id="4_qp1fe"]
+[ext_resource type="Script" uid="uid://csp65aeepgngo" path="res://objetos/scripts/gaveta.gd" id="5_2b215"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jctm2"]
+size = Vector2(399, 643)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85lka"]
+size = Vector2(281.5, 145.885)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6omrf"]
+size = Vector2(247, 217)
+
+[sub_resource type="GDScript" id="GDScript_2b215"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4nd5g"]
+font_size = 25
+font_color = Color(1, 0.823529, 0, 1)
+shadow_size = 6
+shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
+
+[node name="quarto1" type="Node2D"]
+script = ExtResource("1_85lka")
+
+[node name="Quarto1" type="Sprite2D" parent="."]
+position = Vector2(960.5, 538)
+scale = Vector2(1.01462, 1.02973)
+texture = ExtResource("2_6omrf")
+
+[node name="porta" type="Area2D" parent="."]
+script = ExtResource("3_4nd5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta"]
+position = Vector2(351.5, 421.5)
+shape = SubResource("RectangleShape2D_jctm2")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="."]
+z_index = 4
+offset_left = 4.0
+offset_top = 41.0
+offset_right = 1782.0
+offset_bottom = 104.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Clique para interagir
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mala" type="Area2D" parent="."]
+script = ExtResource("4_qp1fe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mala"]
+position = Vector2(1373.75, 848.347)
+scale = Vector2(0.976743, 0.882163)
+shape = SubResource("RectangleShape2D_85lka")
+
+[node name="gaveta" type="Area2D" parent="."]
+script = ExtResource("5_2b215")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta"]
+position = Vector2(747.5, 641.5)
+shape = SubResource("RectangleShape2D_6omrf")
+
+[node name="coletaveis_quarto" type="Node" parent="."]
+
+[node name="inventario" type="CanvasLayer" parent="."]
+script = SubResource("GDScript_2b215")
+
+[node name="corredorluz" type="PointLight2D" parent="."]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("4_2b215")
+
+[node name="corredorluz2" type="PointLight2D" parent="."]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("4_2b215")
+
+[node name="Node" type="Node2D" parent="."]
+
+[node name="Labelfalas" type="Label" parent="Node"]
+offset_left = -300.0
+offset_top = 906.0
+offset_right = 2289.0
+offset_bottom = 986.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 21
+label_settings = SubResource("LabelSettings_4nd5g")
+horizontal_alignment = 1

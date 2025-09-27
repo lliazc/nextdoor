@@ -1,0 +1,200 @@
+[gd_scene load_steps=11 format=3 uid="uid://htr8ppgpgn8m"]
+
+[ext_resource type="Script" uid="uid://d33oyr3r7e5s3" path="res://cutscene/control/script/cutscene_control.gd" id="1_fep1l"]
+[ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="3_42n74"]
+[ext_resource type="AudioStream" uid="uid://cxqv5vok2hgdn" path="res://cutscene/control/audios/Doutor.mp3" id="3_fep1l"]
+[ext_resource type="Texture2D" uid="uid://bf02gvtgrqu0n" path="res://objetos/img/Sala de controle fase 4 sem papel (1).png" id="4_nflcu"]
+[ext_resource type="AudioStream" uid="uid://2ryg3c5hc0o3" path="res://cutscene/control/audios/felice.mp3" id="4_udql5"]
+[ext_resource type="Texture2D" uid="uid://lx4byucldr55" path="res://objetos/img/Gravador fase 4 png (1).png" id="5_fep1l"]
+
+[sub_resource type="Animation" id="Animation_vdxqh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doutor:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("felice:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["desconhecido: Eu sei que voce tem evitado falar..."]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("felice:autoplay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_bvtji"]
+resource_name = "audios"
+length = 21.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("doutor:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("felice:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(15.8926),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.14292, 7.04072, 11.0849, 14.041, 15.896),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["desconhecido: Eu sei que voce tem evitado falar...", "desconhecido: Mas eu preciso registrar.", "desconhecido: Você se lembra de lago?", "desconhecido: Tudo bem... Me diga apenas seu nome", "desconhecido: e podemos teminar por hoje", "Eu: Felice Souza"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("felice:autoplay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 15.8896),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_5kxst"]
+resource_name = "label"
+length = 20.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ckbqd"]
+_data = {
+&"RESET": SubResource("Animation_vdxqh"),
+&"audios": SubResource("Animation_bvtji"),
+&"label": SubResource("Animation_5kxst")
+}
+
+[node name="cutscene_control" type="Node2D"]
+script = ExtResource("1_fep1l")
+
+[node name="doutor" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fep1l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ckbqd")
+}
+
+[node name="felice" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_udql5")
+
+[node name="luz" type="PointLight2D" parent="."]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("3_42n74")
+
+[node name="luz2" type="PointLight2D" parent="."]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("3_42n74")
+
+[node name="SalaControle" type="Sprite2D" parent="."]
+position = Vector2(971.079, 540.914)
+scale = Vector2(1.02925, 1.06836)
+texture = ExtResource("4_nflcu")
+
+[node name="GravadorFase4Png" type="Sprite2D" parent="."]
+position = Vector2(1000.08, 579.913)
+scale = Vector2(0.565543, 0.53585)
+texture = ExtResource("5_fep1l")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1085.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 1.0
+offset_top = 979.0
+offset_right = 1922.0
+offset_bottom = 1042.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 21
+text = "desconhecido: Eu sei que voce tem evitado falar..."
+horizontal_alignment = 1
+vertical_alignment = 1

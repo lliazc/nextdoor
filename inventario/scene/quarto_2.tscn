@@ -1,0 +1,157 @@
+[gd_scene load_steps=17 format=3 uid="uid://cthi7tbxl1aph"]
+
+[ext_resource type="Texture2D" uid="uid://c3n6h7j8u075s" path="res://objetos/img/Quarto fase 6 com papel (1).jpg" id="1_3551d"]
+[ext_resource type="Script" uid="uid://cfwtcox281frn" path="res://scripts/quarto_2.gd" id="1_aakhx"]
+[ext_resource type="Texture2D" uid="uid://buc83goar5aei" path="res://objetos/img/Quarto fase 1 (1).png" id="2_8g1pk"]
+[ext_resource type="Texture2D" uid="uid://lj2rc6gsjuhl" path="res://objetos/img/Quarto fase 6 sem papel (1).jpg" id="2_b6nyp"]
+[ext_resource type="Script" uid="uid://ormq7n1jpjd7" path="res://scripts/visao_2.gd" id="4_8g1pk"]
+[ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="4_aakhx"]
+[ext_resource type="Texture2D" uid="uid://b4hbm2q88r1gp" path="res://objetos/img/Seta (1).png" id="4_my7yk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8g1pk"]
+size = Vector2(405, 707)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_my7yk"]
+size = Vector2(307, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6l8q"]
+size = Vector2(247, 245)
+
+[sub_resource type="Animation" id="Animation_qp1fe"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_4nd5g"]
+resource_name = "inicio"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fnbj"]
+_data = {
+&"RESET": SubResource("Animation_qp1fe"),
+&"inicio": SubResource("Animation_4nd5g")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_170pb"]
+size = Vector2(86, 96.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdtqt"]
+size = Vector2(224.75, 285)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqpdb"]
+size = Vector2(99, 90)
+
+[node name="quarto2" type="Node2D"]
+script = ExtResource("1_aakhx")
+
+[node name="Label" type="Label" parent="."]
+z_index = 1
+offset_left = 823.0
+offset_top = 979.0
+offset_right = 1079.0
+offset_bottom = 1042.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 21
+text = "Clique para interagir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="visao1" type="Node2D" parent="."]
+
+[node name="Quarto1" type="Sprite2D" parent="visao1"]
+position = Vector2(960.5, 538)
+scale = Vector2(1.01452, 1.02837)
+texture = ExtResource("2_8g1pk")
+metadata/_edit_lock_ = true
+
+[node name="porta" type="Area2D" parent="visao1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao1/porta"]
+position = Vector2(354.5, 453.5)
+shape = SubResource("RectangleShape2D_8g1pk")
+metadata/_edit_lock_ = true
+
+[node name="mala" type="Area2D" parent="visao1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao1/mala"]
+position = Vector2(1361, 858)
+shape = SubResource("RectangleShape2D_my7yk")
+
+[node name="gaveta" type="Area2D" parent="visao1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao1/gaveta"]
+position = Vector2(747.5, 655.5)
+shape = SubResource("RectangleShape2D_r6l8q")
+
+[node name="coletaveis_quarto" type="Node" parent="visao1"]
+
+[node name="inventario" type="CanvasLayer" parent="visao1"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="visao1"]
+libraries = {
+&"": SubResource("AnimationLibrary_7fnbj")
+}
+
+[node name="corredorluz" type="PointLight2D" parent="visao1"]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("4_aakhx")
+
+[node name="corredorluz2" type="PointLight2D" parent="visao1"]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("4_aakhx")
+
+[node name="mudarvisao" type="Area2D" parent="visao1"]
+z_index = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="visao1/mudarvisao"]
+position = Vector2(179, 932)
+rotation = 3.14159
+scale = Vector2(0.0743346, -0.125941)
+texture = ExtResource("4_my7yk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao1/mudarvisao"]
+position = Vector2(175, 926.625)
+shape = SubResource("RectangleShape2D_170pb")
+
+[node name="visao2" type="Node2D" parent="."]
+visible = false
+script = ExtResource("4_8g1pk")
+
+[node name="QuartoFase6ComPapel" type="Sprite2D" parent="visao2"]
+position = Vector2(959.573, 539.306)
+scale = Vector2(0.639461, 0.539361)
+texture = ExtResource("1_3551d")
+
+[node name="QuartoFase6SemPapel" type="Sprite2D" parent="visao2"]
+visible = false
+position = Vector2(958.573, 539.306)
+scale = Vector2(1.53371, 1.29497)
+texture = ExtResource("2_b6nyp")
+
+[node name="gaveta" type="Area2D" parent="visao2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao2/gaveta"]
+position = Vector2(415.625, 763.5)
+shape = SubResource("RectangleShape2D_rdtqt")
+
+[node name="papel" type="Area2D" parent="visao2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao2/papel"]
+position = Vector2(328, 324)
+shape = SubResource("RectangleShape2D_lqpdb")
+
+[node name="mudarvisao" type="Area2D" parent="visao2"]
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="visao2/mudarvisao"]
+position = Vector2(175, 926.625)
+shape = SubResource("RectangleShape2D_170pb")
+
+[node name="Sprite2D" type="Sprite2D" parent="visao2/mudarvisao"]
+position = Vector2(179, 932)
+rotation = 3.14159
+scale = Vector2(0.0743346, -0.125941)
+texture = ExtResource("4_my7yk")
