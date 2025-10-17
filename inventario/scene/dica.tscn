@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_jtmdd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtmdd"]
-size = Vector2(832, 376.25)
+size = Vector2(590, 306)
 
 [node name="Dica" type="Node2D"]
 
@@ -12,12 +12,12 @@ size = Vector2(832, 376.25)
 script = ExtResource("1_jtmdd")
 
 [node name="Sprite2D" type="Sprite2D" parent="dica"]
-position = Vector2(952.889, 525.5)
-scale = Vector2(0.24213, 0.24213)
+position = Vector2(968, 531)
+scale = Vector2(0.344676, 0.344676)
 texture = ExtResource("1_42ag5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
-position = Vector2(967, 532.125)
+position = Vector2(977, 534)
 shape = SubResource("RectangleShape2D_jtmdd")
 
 [node name="ColorRect" type="ColorRect" parent="."]

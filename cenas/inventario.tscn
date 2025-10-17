@@ -92,7 +92,7 @@ scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="Sprite2D2" type="Sprite2D" parent="."]
+[node name="gravador" type="Sprite2D" parent="."]
 position = Vector2(528, 1005)
 scale = Vector2(0.0264312, 0.0291452)
 texture = ExtResource("7_2serr")

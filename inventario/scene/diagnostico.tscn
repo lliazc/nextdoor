@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c6l1ubagau1jp" path="res://objetos/img/Laudo fase 3 (1) (1).png" id="2_yq6ls"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8mu2"]
-size = Vector2(557.375, 952.5)
+size = Vector2(571, 798)
 
 [node name="Diagnostico" type="Node2D"]
 
@@ -12,12 +12,12 @@ size = Vector2(557.375, 952.5)
 script = ExtResource("1_dcbov")
 
 [node name="Sprite2D" type="Sprite2D" parent="diagnostico"]
-position = Vector2(1064, 547)
-scale = Vector2(0.5, 0.5)
+position = Vector2(1029.33, 566.5)
+scale = Vector2(0.937963, 0.937963)
 texture = ExtResource("2_yq6ls")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="diagnostico"]
-position = Vector2(1061, 564)
+position = Vector2(1058.5, 580)
 shape = SubResource("RectangleShape2D_x8mu2")
 
 [node name="ColorRect" type="ColorRect" parent="."]

@@ -24,7 +24,7 @@ size = Vector2(81, 90.5)
 size = Vector2(323, 116)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h3mv8"]
-size = Vector2(101, 107)
+size = Vector2(92.5, 107)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fab3u"]
 size = Vector2(90, 91)
@@ -36,6 +36,19 @@ size = Vector2(132, 94)
 script = ExtResource("1_gv4p7")
 metadata/_edit_vertical_guides_ = [944.0]
 metadata/_edit_horizontal_guides_ = [925.0]
+
+[node name="corredorluz" type="PointLight2D" parent="."]
+position = Vector2(892.5, 543.5)
+scale = Vector2(77.706, 20.9952)
+energy = 0.9
+blend_mode = 1
+texture = ExtResource("3_amjak")
+
+[node name="corredorluz2" type="PointLight2D" parent="."]
+position = Vector2(965, 543.5)
+scale = Vector2(29.9375, 16.7656)
+energy = 0.69
+texture = ExtResource("3_amjak")
 
 [node name="Escritorio" type="Sprite2D" parent="."]
 position = Vector2(962, 538.5)
@@ -54,16 +67,16 @@ shape = SubResource("RectangleShape2D_amjak")
 
 [node name="dica" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
-position = Vector2(621.5, 511.5)
-shape = SubResource("RectangleShape2D_iffbx")
-
 [node name="PapelDicaFase3" type="Sprite2D" parent="dica"]
 position = Vector2(956, 536)
 texture = ExtResource("3_q6hcv")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+position = Vector2(621.5, 517.5)
+shape = SubResource("RectangleShape2D_iffbx")
+
 [node name="receita" type="Area2D" parent="."]
-position = Vector2(6, 0)
+position = Vector2(383, -19)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
 z_index = 1
@@ -102,23 +115,25 @@ position = Vector2(1444.5, 770)
 shape = SubResource("RectangleShape2D_q6hcv")
 
 [node name="laudo" type="Area2D" parent="."]
+position = Vector2(19, 19)
 
 [node name="PapelCódigoFase3" type="Sprite2D" parent="laudo"]
-position = Vector2(1064, 578)
+position = Vector2(945, 511)
 texture = ExtResource("5_p23qr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="laudo"]
-position = Vector2(808, 494)
+position = Vector2(687.75, 431)
 shape = SubResource("RectangleShape2D_h3mv8")
 
 [node name="codigof3" type="Area2D" parent="."]
+position = Vector2(-110, 42)
 
 [node name="PapelCódigoFase3" type="Sprite2D" parent="codigof3"]
-position = Vector2(953, 539)
+position = Vector2(781, 491)
 texture = ExtResource("5_p23qr")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="codigof3"]
-position = Vector2(691, 459)
+position = Vector2(526, 411)
 shape = SubResource("RectangleShape2D_fab3u")
 
 [node name="voltar" type="Area2D" parent="."]
@@ -132,16 +147,3 @@ texture = ExtResource("6_q6hcv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="voltar"]
 position = Vector2(169, 855)
 shape = SubResource("RectangleShape2D_6gycp")
-
-[node name="corredorluz" type="PointLight2D" parent="."]
-position = Vector2(892.5, 543.5)
-scale = Vector2(77.706, 20.9952)
-energy = 0.9
-blend_mode = 1
-texture = ExtResource("3_amjak")
-
-[node name="corredorluz2" type="PointLight2D" parent="."]
-position = Vector2(965, 543.5)
-scale = Vector2(29.9375, 16.7656)
-energy = 0.69
-texture = ExtResource("3_amjak")

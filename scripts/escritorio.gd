@@ -3,6 +3,7 @@ extends Node2D
 
 # Variável para controlar se já está mostrando texto
 var mostrando_texto_longo = false
+@onready var esc_error_cena = preload("res://esc_text.tscn")  # Adicione esta linha
 
 func _ready() -> void:
 	# Configura a visibilidade dos itens baseado no Dados
@@ -57,7 +58,8 @@ func _on_mouse_exited_voltar():
 
 func _on_input_event_voltar(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		get_tree().change_scene_to_file("res://cenas/corredor.tscn")
+		var esc_error_instancia = esc_error_cena.instantiate()
+		get_tree().root.add_child(esc_error_instancia)  # Adiciona como filho da raíz
 
 func _on_mouse_entered_codigo():
 	if not mostrando_texto_longo and not Dados.codfase3:  # Só mostra hover se o item não foi coletado

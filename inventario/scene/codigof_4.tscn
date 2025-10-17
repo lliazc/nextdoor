@@ -4,25 +4,19 @@
 [ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_ri1hg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ri1hg"]
-size = Vector2(52.5, 64)
+size = Vector2(38.9077, 59.4383)
 
 [node name="codigof4" type="Node2D"]
-
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 1970.0
-offset_bottom = 1143.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0.607843)
 
 [node name="codigof4" type="Area2D" parent="."]
 script = ExtResource("1_ri1hg")
 
 [node name="CódigoFase4" type="Sprite2D" parent="codigof4"]
-position = Vector2(1146.08, 564.168)
-scale = Vector2(0.785497, 0.785497)
+position = Vector2(1225, 485.168)
+scale = Vector2(0.867707, 0.931793)
 texture = ExtResource("1_o8lhh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="codigof4"]
-position = Vector2(1146.83, 562.168)
+position = Vector2(1230, 487)
 scale = Vector2(13.9304, 13.9304)
 shape = SubResource("RectangleShape2D_ri1hg")

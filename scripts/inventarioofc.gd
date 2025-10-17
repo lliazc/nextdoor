@@ -43,12 +43,19 @@ func _ready() -> void:
 	# Configuração inicial das chaves
 	if Dados.chave_control or Dados.chave_escritorio or Dados.chave_quarto:
 		$Chave.show()
+	else:
+		$Chave.hide()
 	if Dados.chave_control:
 		chaves.text = "3"
 	elif Dados.chave_quarto and Dados.chave_escritorio:
 		chaves.text = "2"
 	elif Dados.chave_quarto:
 		chaves.text = " "
+		
+	if Dados.gravador:
+		$gravador.show()
+	else:
+		$gravador.hide()
 
 	# Inicialmente esconde todos os itens do inventário e configura os signals
 	for area_node in item_areas.values():

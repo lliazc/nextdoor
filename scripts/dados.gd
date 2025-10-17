@@ -16,7 +16,9 @@ var codfase3 = false
 var visao1 = true
 var codigof4 = false
 var senha = "esquizofrênia"
+var esc_senha = "clozapina"  # Corrigi o nome da variável
 var chave_reset = false 
+var recepcao = false
 
 # Variáveis para controle do inventário
 var inventario_aberto = false
@@ -35,6 +37,7 @@ func _ready():
 		print("to true ops rs")
 
 func resetar_itens():
+	recepcao = false
 	chave_quarto = false
 	chave_escritorio = false
 	chave_control = false
@@ -45,11 +48,12 @@ func resetar_itens():
 	tradutor = false
 	gravador = false
 	codfase3 = false
+	codigof4 = false
 	# Reseta a visão também se necessário
 	visao1 = true
 	print("Todos os itens foram resetados para false")
 
-# Função para verificar senha
+# Função para verificar senha principal
 func verificar_senha_avancada(input: String) -> bool:
 	var input_limpo = input.strip_edges().to_lower()
 	var senha_limpa = senha.strip_edges().to_lower()
@@ -58,6 +62,20 @@ func verificar_senha_avancada(input: String) -> bool:
 		senha_limpa,
 		senha_limpa.replace("ê", "e"),
 		"esquizofrenia"
+	]
+	
+	return variacoes_validas.has(input_limpo)
+
+# Função para verificar senha do escritório
+func verificar_esc_senha_avancada(input: String) -> bool:
+	var input_limpo = input.strip_edges().to_lower()
+	var senha_limpa = esc_senha.strip_edges().to_lower()
+	
+	var variacoes_validas = [
+		senha_limpa,
+		"clozapina",
+		"clozapina",  # Já em minúsculo
+		"clozapina"   # Para garantir
 	]
 	
 	return variacoes_validas.has(input_limpo)
@@ -103,3 +121,4 @@ func fechar_inventario():
 func force_close_inventario():
 	if inventario_aberto:
 		fechar_inventario()
+		

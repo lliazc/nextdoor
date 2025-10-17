@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqpalkpq4a55h"]
+
+[ext_resource type="Script" uid="uid://ns4xjr2m6qqw" path="res://scripts/esc_text.gd" id="1_6e70h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e70h"]
+size = Vector2(22.1612, 27.0833)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6e70h"]
+font_size = 28
+
+[node name="esc_text" type="Node2D"]
+script = ExtResource("1_6e70h")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(930, 487.5)
+scale = Vector2(21.84, 7.2)
+shape = SubResource("RectangleShape2D_6e70h")
+
+[node name="EntradaTexto" type="LineEdit" parent="."]
+offset_left = 717.0
+offset_top = 420.0
+offset_right = 931.0
+offset_bottom = 451.0
+scale = Vector2(2.03253, 2.03253)
+theme_override_colors/font_color = Color(0.574328, 0.574328, 0.574328, 1)
+alignment = 1
+
+[node name="BotaoConfirmar" type="Button" parent="."]
+offset_left = 722.0
+offset_top = 483.0
+offset_right = 932.0
+offset_bottom = 514.0
+scale = Vector2(2.03253, 2.03253)
+text = "confirmar"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 13.0
+offset_top = 979.0
+offset_right = 1918.0
+offset_bottom = 1055.0
+label_settings = SubResource("LabelSettings_6e70h")
+horizontal_alignment = 1

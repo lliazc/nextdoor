@@ -3,13 +3,8 @@ extends Node2D
 @onready var falas = $Area2D/Labelfalas
 
 var quadro_girado = false
-var processar_clique_global = true
 
-# Usa o Dados para verificar se a chave já foi coletada
 func _ready():
-	# Habilita processamento de input
-	set_process_input(true)
-	
 	$Area2D/frente.show()
 	$Area2D/comchave.hide()
 	$Area2D/chave.hide()
@@ -22,27 +17,19 @@ func _ready():
 	$Area2D/chave.mouse_exited.connect(_on_mouse_exited_chave)
 
 func _input(event):
-	if not processar_clique_global:
-		return
-		
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		# Verifica se o clique foi em qualquer área do quadro
+		# Verifica se clicou em alguma área do quadro usando física
 		var space_state = get_world_2d().direct_space_state
 		var query = PhysicsPointQueryParameters2D.new()
 		query.position = get_global_mouse_position()
-		query.collision_mask = 1
 		query.collide_with_areas = true
 		query.collide_with_bodies = false
 		
 		var results = space_state.intersect_point(query)
 		var clicou_no_quadro = false
 		
-		# Lista de todas as áreas que fazem parte do quadro
-		var areas_do_quadro = [
-			$Area2D,          # Área principal do quadro
-			$Area2D/girar,    # Área do botão girar
-			$Area2D/chave     # Área da chave
-		]
+		# Lista de áreas que fazem parte do quadro
+		var areas_do_quadro = [$Area2D/girar, $Area2D/chave]
 		
 		for result in results:
 			for area in areas_do_quadro:
@@ -55,7 +42,7 @@ func _input(event):
 		# Se não clicou em nenhuma área do quadro, fecha a cena
 		if not clicou_no_quadro:
 			queue_free()
-	
+
 func _on_mouse_entered_():
 	label.visible = true 
 	label.text = "Clique aqui para girar"
@@ -68,48 +55,30 @@ func _on_mouse_exited_chave():
 	
 func _on_input_event_girar(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		# Desativa temporariamente a verificação global
-		processar_clique_global = false
-		
 		if not quadro_girado:
+			# Gira o quadro - mostra a parte de trás
 			$Area2D/frente.hide()
+			$Area2D/comchave.show()
 			
-			# VERIFICA SE A CHAVE JÁ FOI COLETADA (usando Dados)
-			if Dados.chave_escritorio:  # Chave já foi pega
-				$Area2D/comchave.show()
-				$Area2D/chave.hide()
-			else:  # Chave ainda não foi pega
-				$Area2D/comchave.show()
+			# Se a chave não foi coletada, mostra a área da chave
+			if not Dados.chave_escritorio:
 				$Area2D/chave.show()
-				
+			
 			quadro_girado = true			
 		else:
+			# Volta o quadro para frente
 			$Area2D/frente.show()
 			$Area2D/comchave.hide()
 			$Area2D/chave.hide()
 			quadro_girado = false
-		
-		# Reativa a verificação global após um pequeno delay
-		await get_tree().create_timer(0.1).timeout
-		processar_clique_global = true
 
 func _on_input_event_chave(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		# Desativa temporariamente a verificação global
-		processar_clique_global = false
-		
-		if quadro_girado and not Dados.chave_escritorio:  # Só pode pegar se não tiver coletado
-			# Marca a chave como coletada permanentemente
+		if quadro_girado and not Dados.chave_escritorio:
+			# Coleta a chave
 			Dados.chave_escritorio = true
 			$Area2D/chave.hide()
-			$Area2D/comchave.show()
-
-			falas.text = "Agora posso usar esta chave em outro lugar..."
 			
-			# Opcional: esconder a fala após alguns segundos
+			falas.text = "Agora posso usar esta chave em outro lugar..."
 			await get_tree().create_timer(3.0).timeout
 			falas.text = ""
-		
-		# Reativa a verificação global após um pequeno delay
-		await get_tree().create_timer(0.1).timeout
-		processar_clique_global = true

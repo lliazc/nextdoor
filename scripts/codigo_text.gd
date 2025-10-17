@@ -17,5 +17,6 @@ func verificar_codigo(texto_digitado = ""):
 	else:
 		print("Senha incorreta: ", texto_digitado)
 		Dados.repeticao += 1  # 👈 INCREMENTA A REPETIÇÃO
+		Dados.resetar_itens()
 		print("Repetição aumentada para: ", Dados.repeticao)
 		get_tree().change_scene_to_file("res://inventario/scene/quarto_2.tscn")

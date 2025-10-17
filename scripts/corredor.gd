@@ -36,6 +36,9 @@ func _ready():
 	$quadro.input_event.connect(_on_input_event_quadro)
 	
 	if Dados.gravador == true:
+		Dados.recepcao = true
+		
+	if Dados.recepcao:
 		$recepcao.show()
 		$recepcao.mouse_entered.connect(_on_mouse_entered_recepcao)
 		$recepcao.mouse_exited.connect(_on_mouse_exited_recepcao)
@@ -82,7 +85,7 @@ func spawnar_inimigo():
 	if area and area.has_signal("input_event"):
 		area.connect("input_event", Callable(self, "_on_inimigo_clicado"))
 
-	# Timer de 5 segundos
+	# Timer de 5 segundos - AGORA APENAS DESAPARECE O INIMIGO
 	if inimigo_timer == null:
 		inimigo_timer = Timer.new()
 		add_child(inimigo_timer)
@@ -109,8 +112,19 @@ func _on_inimigo_clicado(_viewport, event, _shape_idx):
 
 
 func _on_tempo_esgotado():
-	print("Tempo acabou! Reiniciando jogo...")
-	get_tree().change_scene_to_file("res://cenas/levels/quarto1.tscn")
+	# REMOVIDO O REINÍCIO DO JOGO
+	# Agora apenas remove o inimigo e spawna o próximo
+	print("Tempo acabou! Inimigo desapareceu.")
+	
+	if is_instance_valid(inimigo_instancia):
+		inimigo_instancia.queue_free()
+	
+	# Spawn do próximo inimigo se não tiver atingido o limite
+	if inimigos_spawnados < MAX_INIMIGOS:
+		await get_tree().create_timer(0.5).timeout
+		spawnar_inimigo()
+	else:
+		print("Todos os inimigos já foram spawnados.")
 
 
 # -----------------------------
@@ -146,6 +160,7 @@ func _on_mouse_entered_quadro():
 func _on_mouse_exited_quadro():
 	if hover_label:
 		hover_label.visible = false
+
 func _on_input_event_quadro(_viewport, event, _shape_idx) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var instancia = quadro.instantiate()
