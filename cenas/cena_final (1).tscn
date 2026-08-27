@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://8v10myta04lj"]
+[gd_scene format=3 uid="uid://8v10myta04lj"]
 
 [ext_resource type="Script" uid="uid://c8blm8oaoumlt" path="res://scripts/cena_final_(1).gd" id="1_wfq1d"]
 
@@ -89,15 +89,15 @@ _data = {
 &"fim": SubResource("Animation_fk5dc")
 }
 
-[node name="cena_final" type="Node2D"]
+[node name="cena_final" type="Node2D" unique_id=567573036]
 script = ExtResource("1_wfq1d")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1302809272]
 offset_right = 1926.0
 offset_bottom = 1088.0
 color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=520361]
 offset_left = 18.0
 offset_top = 194.0
 offset_right = 1918.0
@@ -108,8 +108,6 @@ text = "Acordei assustada..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_7qvy8")
-}
-autoplay = "fim"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2052914891]
+libraries/ = SubResource("AnimationLibrary_7qvy8")
+autoplay = &"fim"

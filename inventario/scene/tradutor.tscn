@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dor5eor1qxl47"]
+[gd_scene format=3 uid="uid://dor5eor1qxl47"]
 
 [ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_1wmcm"]
 [ext_resource type="Texture2D" uid="uid://341ppooubj4n" path="res://objetos/img/Tradição dos códigos.png" id="2_5gmwj"]
@@ -6,17 +6,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ycigf"]
 size = Vector2(467, 751)
 
-[node name="Tradutor" type="Node2D"]
+[node name="Tradutor" type="Node2D" unique_id=309693435]
 
-[node name="tradutor" type="Area2D" parent="."]
+[node name="tradutor" type="Area2D" parent="." unique_id=1214426894]
 script = ExtResource("1_1wmcm")
 
-[node name="Sprite2D" type="Sprite2D" parent="tradutor"]
+[node name="Sprite2D" type="Sprite2D" parent="tradutor" unique_id=437228012]
 position = Vector2(951, 520)
 rotation = 3.14159
-scale = Vector2(0.859117, 0.859117)
+scale = Vector2(-0.8803387, -0.8803387)
 texture = ExtResource("2_5gmwj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="tradutor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tradutor" unique_id=1674942558]
 position = Vector2(938.5, 517.5)
 shape = SubResource("RectangleShape2D_ycigf")

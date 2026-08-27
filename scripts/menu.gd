@@ -1,6 +1,7 @@
 extends Node2D
 
 func _ready() -> void:
+	Audiomanager.sound_on = true 
 	# Conecta os sinais de input
 	$inicio.input_event.connect(_on_input_event_inicio)
 	$creditos.input_event.connect(_on_input_event_creditos)
