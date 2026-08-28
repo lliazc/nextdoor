@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dt8dumnexlpui"]
+[gd_scene format=3 uid="uid://dt8dumnexlpui"]
 
 [ext_resource type="Script" uid="uid://55i46fbcycok" path="res://cutscene/corredor/scrip/cutscene_corredor.gd" id="1_dmwaq"]
 [ext_resource type="Texture2D" uid="uid://cjowxmfn67bu2" path="res://objetos/img/Corredor fase 2 com quadro (1).png" id="2_dmwaq"]
@@ -211,6 +211,18 @@ tracks/16/keys = {
 "update": 1,
 "values": [25]
 }
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("ColorRect:color")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_m8n7n"]
 resource_name = "new"
@@ -222,10 +234,10 @@ tracks/0/path = NodePath("Node2D/AnimatedSprite2D:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.466667),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.5, -2),
 "update": 0,
-"values": [Vector2(3.16892, 3.16892), Vector2(38.1409, 38.1409)]
+"values": [Vector2(3.16892, 3.16892), Vector2(81.653, 80)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -235,7 +247,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
-"transitions": PackedFloat32Array(1, -2, 1),
+"transitions": PackedFloat32Array(0.17677675, -0.68302023, 0.0023226717),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
@@ -419,6 +431,18 @@ tracks/16/keys = {
 "update": 1,
 "values": [25, 30, 35, 40, 45, 50]
 }
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("ColorRect:color")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dmwaq"]
 _data = {
@@ -457,7 +481,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o606f")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.0
 }]
@@ -468,24 +492,22 @@ font_color = Color(1, 0.823529, 0, 1)
 shadow_size = 6
 shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
 
-[node name="cutscene_corredor" type="Node2D"]
+[node name="cutscene_corredor" type="Node2D" unique_id=1087393157]
 script = ExtResource("1_dmwaq")
 
-[node name="Corredor2" type="Sprite2D" parent="."]
+[node name="Corredor2" type="Sprite2D" parent="." unique_id=1051785773]
 position = Vector2(962.501, 539.499)
 scale = Vector2(1.02367, 1.06152)
 texture = ExtResource("2_dmwaq")
 region_rect = Rect2(679.5, 427, 200.5, 58)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_dmwaq")
-}
-autoplay = "new"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=609388875]
+libraries/ = SubResource("AnimationLibrary_dmwaq")
+autoplay = &"new"
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Node2D" type="Node2D" parent="." unique_id=998249170]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=979223580]
 self_modulate = Color(1, 1, 0.427451, 0.980392)
 position = Vector2(987, 553)
 scale = Vector2(3.16892, 3.16892)
@@ -493,14 +515,14 @@ sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 frame_progress = 0.714204
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Node2D" unique_id=1386816014]
 position = Vector2(1715, 147)
 rotation = 0.688216
 scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Node2D" unique_id=1873671303]
 visible = false
 position = Vector2(1720, 303)
 rotation = 0.338437
@@ -508,7 +530,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Node2D" unique_id=520073407]
 visible = false
 position = Vector2(152, 142)
 rotation = -0.56694
@@ -516,14 +538,14 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Node2D" unique_id=1231143773]
 position = Vector2(102, 320)
 rotation = -0.56694
 scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Node2D" unique_id=1920178719]
 visible = false
 position = Vector2(441, 125)
 rotation = -0.02783
@@ -531,7 +553,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="Node2D" unique_id=88227681]
 visible = false
 position = Vector2(302, 253)
 rotation = -0.422394
@@ -539,7 +561,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="Node2D" unique_id=1477932534]
 visible = false
 position = Vector2(224, 425)
 rotation = -0.422394
@@ -547,7 +569,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D10" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D10" type="AnimatedSprite2D" parent="Node2D" unique_id=1257689483]
 visible = false
 position = Vector2(113, 586)
 rotation = -0.422394
@@ -555,7 +577,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D11" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D11" type="AnimatedSprite2D" parent="Node2D" unique_id=398141515]
 visible = false
 position = Vector2(1525, 130)
 rotation = 0.469557
@@ -563,7 +585,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D13" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D13" type="AnimatedSprite2D" parent="Node2D" unique_id=1576474171]
 visible = false
 position = Vector2(1792, 458)
 rotation = 0.469557
@@ -571,7 +593,7 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="AnimatedSprite2D14" type="AnimatedSprite2D" parent="Node2D"]
+[node name="AnimatedSprite2D14" type="AnimatedSprite2D" parent="Node2D" unique_id=1961728459]
 visible = false
 position = Vector2(1592, 336)
 rotation = 0.241512
@@ -579,21 +601,21 @@ scale = Vector2(3.16892, 3.16892)
 sprite_frames = SubResource("SpriteFrames_rdiyv")
 autoplay = "default"
 
-[node name="corredorluz" type="PointLight2D" parent="."]
+[node name="corredorluz" type="PointLight2D" parent="." unique_id=979282140]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("4_7v076")
 
-[node name="corredorluz2" type="PointLight2D" parent="."]
+[node name="corredorluz2" type="PointLight2D" parent="." unique_id=1058289250]
 visible = false
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("4_7v076")
 
-[node name="Labelfalas" type="Label" parent="."]
+[node name="Labelfalas" type="Label" parent="." unique_id=1510232123]
 offset_left = -300.0
 offset_top = 906.0
 offset_right = 2289.0
@@ -603,3 +625,8 @@ theme_override_constants/shadow_outline_size = 5
 theme_override_font_sizes/font_size = 60
 label_settings = SubResource("LabelSettings_dmwaq")
 horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=457476902]
+offset_right = 1961.0
+offset_bottom = 1116.0
+color = Color(0, 0, 0, 1)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://nmabm0rnn8qh"]
+[gd_scene format=3 uid="uid://nmabm0rnn8qh"]
 
 [ext_resource type="Script" uid="uid://c1q7tct3vw4s" path="res://objetos/scripts/quadro.gd" id="1_2cw7s"]
 [ext_resource type="Texture2D" uid="uid://b1ot7nkpgu3sk" path="res://objetos/img/Quadro fase 2 (1).png" id="2_ol6xr"]
@@ -7,10 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cquh1ff4gpqer" path="res://objetos/img/Chave quadro fase 2 (1).png" id="4_fntk5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qyxf"]
-size = Vector2(698, 687)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fntk5"]
-size = Vector2(549.024, 526.896)
+size = Vector2(895.8066, 953.7928)
 
 [sub_resource type="LabelSettings" id="LabelSettings_2cw7s"]
 font_size = 21
@@ -21,57 +18,119 @@ shadow_color = Color(0, 0, 0, 0.807843)
 font_size = 25
 font_color = Color(1, 0.823529, 0, 1)
 
-[node name="quadro" type="Node2D"]
+[sub_resource type="Animation" id="Animation_2cw7s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/frente:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.31339, 1.10863)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/frente/comchave:z_index")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-1]
+}
+
+[sub_resource type="Animation" id="Animation_fntk5"]
+resource_name = "flip_card"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area2D/frente:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.53333336, 0.96666664),
+"transitions": PackedFloat32Array(3.8637452, 0.2588164, 0.46651644),
+"update": 0,
+"values": [Vector2(1.31339, 1.10863), Vector2(-0.007, 1.109), Vector2(1.31339, 1.10863)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/frente/comchave:z_index")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_68yd8"]
+_data = {
+&"RESET": SubResource("Animation_2cw7s"),
+&"flip_card": SubResource("Animation_fntk5")
+}
+
+[node name="quadro" type="Node2D" unique_id=1413446798]
 script = ExtResource("1_2cw7s")
 metadata/_edit_horizontal_guides_ = [186.0, 182.0, 885.0]
 metadata/_edit_vertical_guides_ = [1259.0, 507.0]
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1113184855]
 position = Vector2(230, 144)
 scale = Vector2(0.732301, 0.743348)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-z_index = 1
-position = Vector2(891, 525.5)
-shape = SubResource("RectangleShape2D_2qyxf")
-
-[node name="frente" type="Sprite2D" parent="Area2D"]
-position = Vector2(931.139, 526.014)
+[node name="frente" type="Sprite2D" parent="Area2D" unique_id=1783921366]
+position = Vector2(931.1389, 526.01404)
 scale = Vector2(1.31339, 1.10863)
 texture = ExtResource("2_ol6xr")
 
-[node name="comchave" type="Sprite2D" parent="Area2D"]
-position = Vector2(931.165, 528.832)
-scale = Vector2(1.31562, 1.1066)
+[node name="comchave" type="Sprite2D" parent="Area2D/frente" unique_id=1501063100]
+z_index = -1
+position = Vector2(0.019836426, 2.54187)
+scale = Vector2(1.0016979, 0.998169)
 texture = ExtResource("3_2cw7s")
 
-[node name="girar" type="Area2D" parent="Area2D"]
-position = Vector2(1910.42, 1109.84)
-rotation = 1.56747
-scale = Vector2(0.275018, 0.386264)
-skew = 9.81092e-05
+[node name="chave" type="Button" parent="Area2D/frente/comchave" unique_id=309910963]
+offset_left = -692.20703
+offset_top = -482.75156
+offset_right = 1235.793
+offset_bottom = 605.2484
+icon = ExtResource("4_fntk5")
+flat = true
 
-[node name="sprite2d" type="Sprite2D" parent="Area2D/girar"]
-position = Vector2(-92.5252, -88.593)
-scale = Vector2(0.58794, 0.58794)
-texture = ExtResource("4_2cw7s")
+[node name="Control" type="Control" parent="Area2D" unique_id=1736196172]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1910.42
+offset_top = 1109.84
+offset_right = 1950.42
+offset_bottom = 1149.84
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/girar"]
-z_index = 2
-position = Vector2(-150.668, -50.0688)
-shape = SubResource("RectangleShape2D_fntk5")
+[node name="girar" type="Button" parent="Area2D/Control" unique_id=1560821741]
+layout_mode = 0
+offset_left = -226.68622
+offset_top = -82.05754
+offset_right = 1701.3137
+offset_bottom = 1005.94244
+scale = Vector2(0.2126315, 0.16699389)
+icon = ExtResource("4_2cw7s")
+flat = true
 
-[node name="chave" type="Area2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1867701695]
+z_index = 1
+position = Vector2(905.36523, 475.55115)
+scale = Vector2(0.9999999, 1)
+shape = SubResource("RectangleShape2D_2qyxf")
 
-[node name="ChaveQuadroFase2" type="Sprite2D" parent="Area2D/chave"]
-position = Vector2(869.861, 577.119)
-scale = Vector2(0.64885, 0.64885)
-texture = ExtResource("4_fntk5")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D/chave"]
-polygon = PackedVector2Array(746.961, 648.418, 792.024, 634.965, 800.217, 687.43, 819, 741, 812.507, 734.515, 781, 710, 763.347, 696.847)
-
-[node name="Label" type="Label" parent="Area2D"]
+[node name="Label" type="Label" parent="Area2D" unique_id=2023897189]
 offset_left = -308.616
 offset_top = -162.777
 offset_right = 2293.38
@@ -84,7 +143,7 @@ label_settings = SubResource("LabelSettings_2cw7s")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Labelfalas" type="Label" parent="Area2D"]
+[node name="Labelfalas" type="Label" parent="Area2D" unique_id=1619649348]
 offset_left = -300.0
 offset_top = 1044.0
 offset_right = 2289.0
@@ -92,3 +151,6 @@ offset_bottom = 1124.0
 theme_override_font_sizes/font_size = 21
 label_settings = SubResource("LabelSettings_fntk5")
 horizontal_alignment = 1
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1553974816]
+libraries/ = SubResource("AnimationLibrary_68yd8")

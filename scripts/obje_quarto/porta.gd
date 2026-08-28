@@ -13,6 +13,8 @@ func _ready():
 func _on_input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if Dados.chave_quarto:
+			Audiomanager.open = true
+			Audiomanager.openin_door.play()
 			# Tem a chave - troca de cena
 			if target_scene != "":
 				get_tree().change_scene_to_file(target_scene)

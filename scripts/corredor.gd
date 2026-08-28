@@ -155,8 +155,6 @@ func _on_mouse_entered_quadro():
 		hover_label.visible = true
 		hover_label.text = "Um quadro."
 		await get_tree().create_timer(2).timeout
-		hover_label.text = "Apesar do rosto estar borrado, ele não é estranho."
-
 func _on_mouse_exited_quadro():
 	if hover_label:
 		hover_label.visible = false
@@ -167,9 +165,6 @@ func _on_input_event_quadro(_viewport, event, _shape_idx) -> void:
 		add_child(instancia)
 		
 		# Mostra fala normal
-		hover_falas.visible = true
-		hover_falas.text = "Um quadro..."
-		await get_tree().create_timer(2).timeout
 		hover_falas.text = "Apesar do rosto estar borrado, ele não é estranho."
 		await get_tree().create_timer(2).timeout
 		hover_falas.visible = false

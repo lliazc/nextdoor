@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dknw50gi7saog"]
+[gd_scene format=3 uid="uid://dknw50gi7saog"]
 
 [ext_resource type="Script" uid="uid://ewbin1f1ht7s" path="res://scripts/corredor.gd" id="1_pgo70"]
 [ext_resource type="Texture2D" uid="uid://cjowxmfn67bu2" path="res://objetos/img/Corredor fase 2 com quadro (1).png" id="2_pgo70"]
@@ -22,32 +22,32 @@ font_color = Color(1, 0.823529, 0, 1)
 shadow_size = 6
 shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
 
-[node name="corredor" type="Node2D"]
+[node name="corredor" type="Node2D" unique_id=586100173]
 script = ExtResource("1_pgo70")
 
-[node name="Corredor" type="Sprite2D" parent="."]
+[node name="Corredor" type="Sprite2D" parent="." unique_id=1857162835]
 position = Vector2(962.501, 539.499)
 scale = Vector2(1.02367, 1.06152)
 texture = ExtResource("2_pgo70")
 region_rect = Rect2(679.5, 427, 200.5, 58)
 
-[node name="escritorio" type="Area2D" parent="."]
+[node name="escritorio" type="Area2D" parent="." unique_id=2014455294]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="escritorio"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="escritorio" unique_id=676412213]
 position = Vector2(1443, 577)
 rotation = -0.271506
 skew = 0.286234
 shape = SubResource("RectangleShape2D_svw4n")
 
-[node name="SalaControle" type="Area2D" parent="."]
+[node name="SalaControle" type="Area2D" parent="." unique_id=2137354350]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SalaControle"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SalaControle" unique_id=145245445]
 position = Vector2(167, 586)
 rotation = 0.344128
 skew = -0.359538
 shape = SubResource("RectangleShape2D_pgo70")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=2071483001]
 z_index = 2
 offset_top = 173.0
 offset_right = 1908.0
@@ -60,15 +60,15 @@ text = "Clique par interagir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="quadro" type="Area2D" parent="."]
+[node name="quadro" type="Area2D" parent="." unique_id=826471733]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="quadro"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="quadro" unique_id=1783316120]
 position = Vector2(535.744, 956.006)
 rotation = 0.902203
 skew = 0.338594
 shape = SubResource("RectangleShape2D_g0ob1")
 
-[node name="corredorluz" type="PointLight2D" parent="."]
+[node name="corredorluz" type="PointLight2D" parent="." unique_id=1497397228]
 z_index = 2
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
@@ -77,7 +77,7 @@ blend_mode = 1
 texture = ExtResource("3_g0ob1")
 metadata/_edit_lock_ = true
 
-[node name="corredorluz2" type="PointLight2D" parent="."]
+[node name="corredorluz2" type="PointLight2D" parent="." unique_id=333716096]
 z_index = 2
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
@@ -85,17 +85,17 @@ energy = 0.69
 texture = ExtResource("3_g0ob1")
 metadata/_edit_lock_ = true
 
-[node name="recepcao" type="Area2D" parent="."]
+[node name="recepcao" type="Area2D" parent="." unique_id=1599681436]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="recepcao"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="recepcao" unique_id=1171207501]
 position = Vector2(860, 508)
 scale = Vector2(1.53186, 0.979136)
 shape = SubResource("RectangleShape2D_s22ki")
 
-[node name="Inimigos" type="Node2D" parent="."]
+[node name="Inimigos" type="Node2D" parent="." unique_id=602173656]
 position = Vector2(1, 1)
 
-[node name="Labelfalas" type="Label" parent="."]
+[node name="Labelfalas" type="Label" parent="." unique_id=1876069302]
 offset_left = -300.0
 offset_top = 906.0
 offset_right = 2289.0

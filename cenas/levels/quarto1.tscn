@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://g80w45tqswn2"]
+[gd_scene format=3 uid="uid://g80w45tqswn2"]
 
 [ext_resource type="Script" uid="uid://cxv1lhljp2skr" path="res://scripts/quarto_1.gd" id="1_85lka"]
 [ext_resource type="Texture2D" uid="uid://buc83goar5aei" path="res://objetos/img/Quarto fase 1 (1).png" id="2_6omrf"]
@@ -24,23 +24,23 @@ font_color = Color(1, 0.823529, 0, 1)
 shadow_size = 6
 shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
 
-[node name="quarto1" type="Node2D"]
+[node name="quarto1" type="Node2D" unique_id=1705032953]
 script = ExtResource("1_85lka")
 
-[node name="Quarto1" type="Sprite2D" parent="."]
+[node name="Quarto1" type="Sprite2D" parent="." unique_id=1312537952]
 position = Vector2(960.5, 538)
 scale = Vector2(1.01462, 1.02973)
 texture = ExtResource("2_6omrf")
 
-[node name="porta" type="Area2D" parent="."]
+[node name="porta" type="Area2D" parent="." unique_id=1338676709]
 script = ExtResource("3_4nd5g")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="porta"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="porta" unique_id=469941200]
 position = Vector2(351.5, 421.5)
 shape = SubResource("RectangleShape2D_jctm2")
 metadata/_edit_lock_ = true
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=770727157]
 z_index = 4
 offset_left = 4.0
 offset_top = 41.0
@@ -55,42 +55,42 @@ text = "Clique para interagir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="mala" type="Area2D" parent="."]
+[node name="mala" type="Area2D" parent="." unique_id=1711422706]
 script = ExtResource("4_qp1fe")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="mala"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mala" unique_id=429583727]
 position = Vector2(1373.75, 848.347)
 scale = Vector2(0.976743, 0.882163)
 shape = SubResource("RectangleShape2D_85lka")
 
-[node name="gaveta" type="Area2D" parent="."]
+[node name="gaveta" type="Area2D" parent="." unique_id=245605586]
 script = ExtResource("5_2b215")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta" unique_id=1304326606]
 position = Vector2(747.5, 641.5)
 shape = SubResource("RectangleShape2D_6omrf")
 
-[node name="coletaveis_quarto" type="Node" parent="."]
+[node name="coletaveis_quarto" type="Node" parent="." unique_id=2047691524]
 
-[node name="inventario" type="CanvasLayer" parent="."]
+[node name="inventario" type="CanvasLayer" parent="." unique_id=544785954]
 script = SubResource("GDScript_2b215")
 
-[node name="corredorluz" type="PointLight2D" parent="."]
+[node name="corredorluz" type="PointLight2D" parent="." unique_id=1745581097]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("4_2b215")
 
-[node name="corredorluz2" type="PointLight2D" parent="."]
+[node name="corredorluz2" type="PointLight2D" parent="." unique_id=1822701558]
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("4_2b215")
 
-[node name="Node" type="Node2D" parent="."]
+[node name="Node" type="Node2D" parent="." unique_id=1035860843]
 
-[node name="Labelfalas" type="Label" parent="Node"]
+[node name="Labelfalas" type="Label" parent="Node" unique_id=1699935746]
 offset_left = -300.0
 offset_top = 906.0
 offset_right = 2289.0
