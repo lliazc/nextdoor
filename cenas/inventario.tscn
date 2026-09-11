@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://divpjbutjhly0"]
+[gd_scene format=3 uid="uid://divpjbutjhly0"]
 
 [ext_resource type="Texture2D" uid="uid://chgcr1nfh1yhv" path="res://objetos/img/Sample-InventorySlotsSet (1).png" id="1_e6eor"]
 [ext_resource type="Script" uid="uid://drdjawcx3howx" path="res://scripts/inventarioofc.gd" id="1_p5ggw"]
@@ -22,7 +22,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2serr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -37,7 +37,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_16ja4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 5.0
 }]
@@ -48,140 +48,141 @@ size = Vector2(45.25, 47)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6vj1x"]
 size = Vector2(52.5, 64)
 
-[node name="inventario" type="Node2D"]
+[node name="inventario" type="Node2D" unique_id=1918534640]
 script = ExtResource("1_p5ggw")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=324458024]
 position = Vector2(224, 1007)
 scale = Vector2(3.05, 3.05)
 sprite_frames = SubResource("SpriteFrames_p5ggw")
 frame_progress = 0.666806
 
-[node name="Chave" type="Sprite2D" parent="."]
+[node name="Chave" type="Sprite2D" parent="." unique_id=1166052173]
 position = Vector2(145, 1004)
 scale = Vector2(0.0554247, 0.0554247)
 texture = ExtResource("3_o1lvm")
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=389361272]
 position = Vector2(356, 1006.5)
 scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=2128835964]
 position = Vector2(413, 1006.5)
 scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=2121670472]
 position = Vector2(470, 1006.5)
 scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="." unique_id=490844214]
 position = Vector2(536, 1006)
 scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="." unique_id=620269485]
 position = Vector2(591, 1006)
 scale = Vector2(3.25138, 3.03846)
 sprite_frames = SubResource("SpriteFrames_0drpm")
 animation = &"new_animation"
 
-[node name="gravador" type="Sprite2D" parent="."]
+[node name="gravador" type="Sprite2D" parent="." unique_id=443030422]
 position = Vector2(528, 1005)
 scale = Vector2(0.0264312, 0.0291452)
 texture = ExtResource("7_2serr")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1679327287]
 offset_left = 146.0
 offset_top = 1004.0
 offset_right = 186.0
 offset_bottom = 1027.0
 
-[node name="CodigoFase1" type="Area2D" parent="."]
+[node name="CodigoFase1" type="Area2D" parent="." unique_id=1364297689]
 
-[node name="Sprite2D" type="Sprite2D" parent="CodigoFase1"]
+[node name="Sprite2D" type="Sprite2D" parent="CodigoFase1" unique_id=2010214725]
 position = Vector2(195, 1006)
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("4_o1lvm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CodigoFase1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CodigoFase1" unique_id=552311887]
 position = Vector2(199.375, 1007.5)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="receita" type="Area2D" parent="."]
+[node name="receita" type="Area2D" parent="." unique_id=1494195805]
 
-[node name="Sprite2D" type="Sprite2D" parent="receita"]
+[node name="Sprite2D" type="Sprite2D" parent="receita" unique_id=1945256330]
 position = Vector2(250, 1005)
 scale = Vector2(0.0189757, 0.0189757)
 texture = ExtResource("5_sxulq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="receita" unique_id=1832990077]
 position = Vector2(249, 1007)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="tradutor" type="Area2D" parent="."]
+[node name="tradutor" type="Area2D" parent="." unique_id=525868052]
 
-[node name="Sprite2D" type="Sprite2D" parent="tradutor"]
+[node name="Sprite2D" type="Sprite2D" parent="tradutor" unique_id=34406528]
 position = Vector2(470, 1008)
 rotation = 3.14159
 scale = Vector2(0.0261057, 0.0261057)
 texture = ExtResource("7_16ja4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="tradutor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tradutor" unique_id=682309540]
 position = Vector2(471, 1007)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="dica" type="Area2D" parent="."]
+[node name="dica" type="Area2D" parent="." unique_id=898054511]
 
-[node name="Sprite2D" type="Sprite2D" parent="dica"]
+[node name="Sprite2D" type="Sprite2D" parent="dica" unique_id=85437574]
 position = Vector2(358, 1005)
 scale = Vector2(0.00896276, 0.00805646)
 texture = ExtResource("9_icl2r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica" unique_id=1178079874]
 position = Vector2(352, 1007)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="diagnostico" type="Area2D" parent="."]
+[node name="diagnostico" type="Area2D" parent="." unique_id=403360052]
 
-[node name="Sprite2D" type="Sprite2D" parent="diagnostico"]
+[node name="Sprite2D" type="Sprite2D" parent="diagnostico" unique_id=898555536]
 position = Vector2(303, 1007)
 scale = Vector2(0.0200602, 0.0200602)
 texture = ExtResource("6_2serr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="diagnostico"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="diagnostico" unique_id=1540132684]
 position = Vector2(301, 1007)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="codigo3" type="Area2D" parent="."]
+[node name="codigo3" type="Area2D" parent="." unique_id=315570802]
 
-[node name="Sprite2D" type="Sprite2D" parent="codigo3"]
+[node name="Sprite2D" type="Sprite2D" parent="codigo3" unique_id=84386041]
 position = Vector2(411, 1006)
 rotation = 0.00595275
 scale = Vector2(0.0186247, 0.0186247)
 texture = ExtResource("8_6vj1x")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="codigo3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="codigo3" unique_id=1326036961]
 position = Vector2(410, 1006)
 shape = SubResource("RectangleShape2D_2serr")
 
-[node name="codigof4" type="Area2D" parent="."]
+[node name="codigof4" type="Area2D" parent="." unique_id=1937907981]
 
-[node name="CódigoFase4" type="Sprite2D" parent="codigof4"]
+[node name="CódigoFase4" type="Sprite2D" parent="codigof4" unique_id=89420039]
 position = Vector2(584, 1006)
-scale = Vector2(0.0563874, 0.0563874)
+scale = Vector2(0.05015955, 0.05015955)
 texture = ExtResource("11_16ja4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="codigof4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="codigof4" unique_id=2107122660]
 position = Vector2(584.75, 1004)
+scale = Vector2(0.7573452, 0.7573452)
 shape = SubResource("RectangleShape2D_6vj1x")
 
-[node name="itens" type="Label" parent="."]
+[node name="itens" type="Label" parent="." unique_id=360775870]
 offset_right = 40.0
 offset_bottom = 23.0

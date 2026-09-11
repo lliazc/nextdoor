@@ -8,12 +8,15 @@ extends Node2D
 @export var inimigo_cena: PackedScene = preload("res://cenas/inimigo.tscn")
 var inimigo_instancia: Node2D
 @onready var inimigos_node = $Inimigos
+@onready var btn_voltar = $quarto
 
 var inimigo_timer: Timer  # Timer para controlar o tempo do inimigo
 var inimigos_spawnados: int = 0  # Contador de inimigos
 const MAX_INIMIGOS = 4  # Quantos inimigos devem aparecer
 
 func _ready():
+	Dados.voltarquarto == true
+	btn_voltar.pressed.connect(voltar_quarto)
 	inimigos_node.visible = true
 	inimigos_spawnados = 0
 
@@ -35,6 +38,10 @@ func _ready():
 	$quadro.mouse_exited.connect(_on_mouse_exited_quadro)
 	$quadro.input_event.connect(_on_input_event_quadro)
 	
+	$quarto.mouse_entered.connect(hover_quarto)
+	$quarto.mouse_exited.connect(exited_quarto)
+	
+	
 	if Dados.gravador == true:
 		Dados.recepcao = true
 		
@@ -47,6 +54,21 @@ func _ready():
 		# Spawna o primeiro inimigo
 		spawnar_inimigo()
 
+func hover_quarto():
+	if hover_label:
+		hover_label.visible = true
+		hover_label.text = "voltar para o quarto"
+		
+func exited_quarto():
+	if hover_label:
+		hover_label.visible = false
+
+func voltar_quarto():
+	if Dados.repeticao > 1: 
+		get_tree().change_scene_to_file("res://inventario/scene/quarto_2.tscn")
+	elif Dados.repeticao ==1:
+		get_tree().change_scene_to_file("res://cenas/levels/quarto1.tscn")
+	
 
 func spawnar_inimigo():
 	# Verifica se já atingiu o máximo

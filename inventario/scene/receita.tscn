@@ -1,30 +1,24 @@
-[gd_scene load_steps=4 format=3 uid="uid://cj6n6rk6ti85q"]
+[gd_scene format=3 uid="uid://cj6n6rk6ti85q"]
 
 [ext_resource type="Script" uid="uid://5j5wsgs3hcy7" path="res://inventario/scripts/item_arrastavel.gd" id="1_natlj"]
-[ext_resource type="Texture2D" uid="uid://ba1ysh3fw3idr" path="res://objetos/img/Receita fase 3 (1).png" id="2_verox"]
+[ext_resource type="Texture2D" uid="uid://c4wvfvixajpx" path="res://objetos/img/26 Sem Título_20260903175052.png" id="2_natlj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a7sbt"]
 size = Vector2(1280, 1737.5)
 
-[node name="Receita" type="Node2D"]
+[node name="Receita" type="Node2D" unique_id=1766287683 groups=["item_inventario"]]
 
-[node name="receita" type="Area2D" parent="."]
+[node name="receita" type="Area2D" parent="." unique_id=144097271]
 position = Vector2(-2, -7)
 scale = Vector2(2, 2)
 script = ExtResource("1_natlj")
 
-[node name="Sprite2D" type="Sprite2D" parent="receita"]
+[node name="Sprite2D" type="Sprite2D" parent="receita" unique_id=1995276774]
 position = Vector2(422.5, 288)
-scale = Vector2(0.412197, 0.412197)
-texture = ExtResource("2_verox")
+scale = Vector2(0.43271434, 0.43271434)
+texture = ExtResource("2_natlj")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="receita" unique_id=631321823]
 position = Vector2(425.5, 284.75)
 scale = Vector2(0.2, 0.2)
 shape = SubResource("RectangleShape2D_a7sbt")
-
-[node name="ColorRect2" type="ColorRect" parent="."]
-offset_right = 1970.0
-offset_bottom = 1143.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0)

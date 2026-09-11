@@ -8,7 +8,7 @@ size = Vector2(467, 751)
 
 [node name="Tradutor" type="Node2D" unique_id=309693435]
 
-[node name="tradutor" type="Area2D" parent="." unique_id=1214426894]
+[node name="tradutor" type="Area2D" parent="." unique_id=1214426894 groups=["item_inventario"]]
 script = ExtResource("1_1wmcm")
 
 [node name="Sprite2D" type="Sprite2D" parent="tradutor" unique_id=437228012]

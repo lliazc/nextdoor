@@ -5,67 +5,79 @@ extends Node2D
 @onready var chave = $Area2D/frente/comchave/chave
 @onready var btn_girar = $Area2D/Control/girar
 @onready var anim = $anim
+
 @onready var quadro = $Area2D
+@onready var colisao_quadro = $Area2D/CollisionShape2D
 
 var quadro_girado := false
 
 
 func _ready():
-	if Dados.chave_escritorio == true:
-		chave.hide()
-	label.hide()
-	chave.hide()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	# A chave começa escondida
+	chave.hide()
+	label.hide()
+
+	# Conecta os botões
 	btn_girar.pressed.connect(btn_gira)
 	chave.pressed.connect(chave_btn)
 
 
+# =========================================================
+# INPUT
+# =========================================================
+
+func _input(event):
+	# =====================================================
+	# ESC PARA FECHAR A CENA
+	# =====================================================
+
+	if event is InputEventKey:
+
+		if event.keycode == KEY_ESCAPE and event.pressed:
+
+			# Impede que o ESC chegue na cena de trás
+			get_viewport().set_input_as_handled()
+
+			print("QUADRO FECHADO PELO ESC")
+
+			queue_free()
+
+			return
+
+
+# =========================================================
+# GIRAR O QUADRO
+# =========================================================
+
 func btn_gira():
 	quadro_girado = true
-	if Dados.chave_escritorio == true:
-		chave.hide()
-	else :
+
+	# Só mostra a chave se o jogador ainda não pegou
+	if not Dados.chave_escritorio:
 		chave.show()
-	btn_girar.hide()
+	else:
+		chave.hide()
+
 	anim.play("flip_card")
 
 
+# =========================================================
+# PEGAR A CHAVE
+# =========================================================
+
 func chave_btn():
-	print("aqui eu funciono")
+	print("CHAVE PEGADA")
+
 	Dados.chave_escritorio = true
+
 	chave.hide()
 
 
-func _input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-
-			var posicao_mouse = get_global_mouse_position()
-
-			# Se clicou no botão GIRAR, não fecha a cena
-			if btn_girar.visible and btn_girar.get_global_rect().has_point(posicao_mouse):
-				return
-
-			# Se clicou no botão CHAVE, não fecha a cena
-			if chave.visible and chave.get_global_rect().has_point(posicao_mouse):
-				return
-
-			# Verifica se clicou dentro do Area2D do quadro
-			var space_state = get_world_2d().direct_space_state
-
-			var query = PhysicsPointQueryParameters2D.new()
-			query.position = posicao_mouse
-			query.collide_with_areas = true
-			query.collide_with_bodies = false
-
-			var resultados = space_state.intersect_point(query)
-
-			for resultado in resultados:
-				if resultado.collider == $Area2D:
-					return
-
-			# Não clicou no quadro nem nos botões
-			queue_free()
+# =========================================================
+# TEXTO DO MOUSE
+# =========================================================
 
 func _on_mouse_entered_():
 	label.show()

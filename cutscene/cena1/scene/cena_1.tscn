@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://blxady5j607xs"]
+[gd_scene format=3 uid="uid://blxady5j607xs"]
 
 [ext_resource type="Script" uid="uid://b7sluo16rii23" path="res://cutscene/cena1/script/cena_1.gd" id="1_3mm47"]
 
@@ -118,7 +118,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.133333, 3.03333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": ["Use a tecla \"Seta para cima\" para vizuaizar seu inventário.", "Cada item pode ser vizualizado ao clicar em cima do mesmo no inventário. 
+"values": ["Use a tecla \"E\" para vizuaizar seu inventário.", "Cada item pode ser vizualizado ao clicar em cima do mesmo no inventário. 
 Anote tudo que acar importante e bom jogo!"]
 }
 tracks/1/type = "value"
@@ -159,17 +159,15 @@ font_size = 30
 [sub_resource type="LabelSettings" id="LabelSettings_ba0y6"]
 font_color = Color(1, 1, 1, 0)
 
-[node name="cena1" type="Node2D"]
+[node name="cena1" type="Node2D" unique_id=1018143239]
 script = ExtResource("1_3mm47")
 metadata/_edit_horizontal_guides_ = [542.0]
 metadata/_edit_vertical_guides_ = [959.0]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_wrrcq")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1170328716]
+libraries/ = SubResource("AnimationLibrary_wrrcq")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1922498807]
 z_index = 2
 offset_left = 3.0
 offset_top = 499.0
@@ -182,7 +180,7 @@ text = "Eu tinha acabado de acordar..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="."]
+[node name="Label3" type="Label" parent="." unique_id=40376089]
 z_index = 2
 offset_left = 3.0
 offset_top = 499.0
@@ -196,12 +194,12 @@ label_settings = SubResource("LabelSettings_oqmmw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=152518395]
 offset_right = 1927.0
 offset_bottom = 1088.0
 color = Color(0, 0, 0, 1)
 
-[node name="Label2" type="Label" parent="."]
+[node name="Label2" type="Label" parent="." unique_id=1988760098]
 offset_left = 746.0
 offset_top = 885.0
 offset_right = 1003.0

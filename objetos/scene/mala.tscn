@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://d3svl2ay6mcuk"]
+[gd_scene format=3 uid="uid://d3svl2ay6mcuk"]
 
 [ext_resource type="Script" uid="uid://dc8qv8tou84k0" path="res://objetos/scripts/mala2.gd" id="1_4heij"]
 [ext_resource type="Texture2D" uid="uid://b6bguf2023xrp" path="res://objetos/img/Mala fase 1 (1).png" id="2_ehe7j"]
@@ -17,21 +17,21 @@ size = Vector2(238.25, 140)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_85mti"]
 size = Vector2(313.5, 283)
 
-[node name="mala" type="Area2D"]
+[node name="mala" type="Area2D" unique_id=560425053]
 script = ExtResource("1_4heij")
 
-[node name="area" type="CollisionShape2D" parent="."]
+[node name="area" type="CollisionShape2D" parent="." unique_id=1253006988]
 visible = false
 z_index = 1
 position = Vector2(920.5, 545)
 shape = SubResource("RectangleShape2D_b5lo5")
 
-[node name="MalaAberta" type="Sprite2D" parent="."]
+[node name="MalaAberta" type="Sprite2D" parent="." unique_id=368649855]
 position = Vector2(968, 541)
 scale = Vector2(1.02614, 0.980194)
 texture = ExtResource("2_ehe7j")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=603590051]
 offset_left = 823.0
 offset_top = 979.0
 offset_right = 1079.0
@@ -44,27 +44,27 @@ text = "Clique para interagir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="boneca" type="Area2D" parent="."]
+[node name="boneca" type="Area2D" parent="." unique_id=1945658114]
 visible = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="boneca"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boneca" unique_id=1196160349]
 position = Vector2(573, 528)
 rotation = -0.0954087
 shape = SubResource("CapsuleShape2D_mjwov")
 
-[node name="papel" type="Area2D" parent="."]
+[node name="papel" type="Area2D" parent="." unique_id=298005392]
 
-[node name="PapelMalaFase1" type="Sprite2D" parent="papel"]
+[node name="PapelMalaFase1" type="Sprite2D" parent="papel" unique_id=1875821335]
 position = Vector2(962, 553)
 texture = ExtResource("3_85mti")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="papel"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="papel" unique_id=177085073]
 position = Vector2(985.125, 535)
 shape = SubResource("RectangleShape2D_ehe7j")
 
-[node name="fotos" type="Area2D" parent="."]
+[node name="fotos" type="Area2D" parent="." unique_id=65033152]
 visible = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="fotos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fotos" unique_id=1407577927]
 position = Vector2(1381.25, 620.5)
 shape = SubResource("RectangleShape2D_85mti")

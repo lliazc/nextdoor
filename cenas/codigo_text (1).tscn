@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://cu640av5i1tff"]
+[gd_scene format=3 uid="uid://cu640av5i1tff"]
 
 [ext_resource type="Script" uid="uid://bxnm8lf4d54mf" path="res://scripts/codigo_text.gd" id="1_jauas"]
 
-[node name="codigo_text" type="Node2D"]
+[node name="codigo_text" type="Node2D" unique_id=366113973]
 script = ExtResource("1_jauas")
 
-[node name="EntradaTexto" type="LineEdit" parent="."]
+[node name="EntradaTexto" type="LineEdit" parent="." unique_id=229173218]
 offset_left = 717.0
 offset_top = 420.0
 offset_right = 931.0
@@ -14,10 +14,20 @@ scale = Vector2(2.03253, 2.03253)
 theme_override_colors/font_color = Color(0.574328, 0.574328, 0.574328, 1)
 alignment = 1
 
-[node name="BotaoConfirmar" type="Button" parent="."]
+[node name="BotaoConfirmar" type="Button" parent="." unique_id=748884036]
 offset_left = 722.0
 offset_top = 483.0
 offset_right = 932.0
 offset_bottom = 514.0
 scale = Vector2(2.03253, 2.03253)
-text = "confirmar"
+text = "Confirmar"
+
+[node name="Mensagem" type="Label" parent="." unique_id=972185997]
+offset_left = 30.0
+offset_top = 202.0
+offset_right = 1933.0
+offset_bottom = 249.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 34
+text = "oier"
+horizontal_alignment = 1

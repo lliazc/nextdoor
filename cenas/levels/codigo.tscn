@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bsli2738naka"]
+[gd_scene format=3 uid="uid://bsli2738naka"]
 
 [ext_resource type="Script" uid="uid://ctnnw20hy13p2" path="res://scripts/código.gd" id="1_5nto3"]
 [ext_resource type="Texture2D" uid="uid://kskidniphjhg" path="res://objetos/img/Recepção fase 5 (1) (1).png" id="2_7w63y"]
@@ -13,35 +13,34 @@ font_color = Color(1, 0.823529, 0, 1)
 shadow_size = 6
 shadow_color = Color(0.391819, 0.391819, 0.391819, 1)
 
-[node name="código" type="Node2D"]
+[node name="código" type="Node2D" unique_id=1012719880]
 script = ExtResource("1_5nto3")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1109845706]
 position = Vector2(966.5, 537)
 scale = Vector2(1.05716, 1.05469)
 texture = ExtResource("2_7w63y")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1752404017]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=251614769]
 position = Vector2(874, 581)
 shape = SubResource("RectangleShape2D_4qc0g")
 
-[node name="luz" type="PointLight2D" parent="."]
-visible = false
+[node name="luz" type="PointLight2D" parent="." unique_id=1245003586]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("3_4qc0g")
 
-[node name="luz2" type="PointLight2D" parent="."]
+[node name="luz2" type="PointLight2D" parent="." unique_id=122728481]
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("3_4qc0g")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1730438907]
 z_index = 2
 offset_top = 173.0
 offset_right = 1908.0
@@ -54,7 +53,7 @@ text = "Clique par interagir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Labelfalas" type="Label" parent="."]
+[node name="Labelfalas" type="Label" parent="." unique_id=901111600]
 offset_left = -300.0
 offset_top = 906.0
 offset_right = 2289.0

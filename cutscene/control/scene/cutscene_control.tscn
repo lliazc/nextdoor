@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://htr8ppgpgn8m"]
+[gd_scene format=3 uid="uid://htr8ppgpgn8m"]
 
 [ext_resource type="Script" uid="uid://d33oyr3r7e5s3" path="res://cutscene/control/script/cutscene_control.gd" id="1_fep1l"]
 [ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="3_42n74"]
@@ -12,58 +12,34 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("doutor:playing")
+tracks/0/path = NodePath("Label:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": ["desconhecido: Eu sei que voce tem evitado falar..."]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("felice:playing")
+tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Label:text")
+tracks/2/path = NodePath("felice:autoplay")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": ["desconhecido: Eu sei que voce tem evitado falar..."]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("ColorRect:color")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 1)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("felice:autoplay")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -76,62 +52,55 @@ length = 21.9
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("doutor:playing")
+tracks/0/path = NodePath("Label:text")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 4.14292, 7.04072, 11.0849, 14.041, 15.896),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [true]
+"values": ["Desconhecido: Eu sei que voce tem evitado falar...", "Desconhecido: Mas eu preciso registrar.", "Desconhecido: Você se lembra de algo?", "Desconhecido: Tudo bem... Me diga apenas seu nome", "Desconhecido: e podemos teminar por hoje", "Eu: Felice Souza"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("felice:playing")
+tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(15.8926),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Label:text")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 4.14292, 7.04072, 11.0849, 14.041, 15.896),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": ["desconhecido: Eu sei que voce tem evitado falar...", "desconhecido: Mas eu preciso registrar.", "desconhecido: Você se lembra de lago?", "desconhecido: Tudo bem... Me diga apenas seu nome", "desconhecido: e podemos teminar por hoje", "Eu: Felice Souza"]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("ColorRect:color")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0, 2.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("felice:autoplay")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("felice:autoplay")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 15.8896),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.16666651, 17.566668),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"tocar_doutor"
+}, {
+"args": [],
+"method": &"tocar_felice"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_5kxst"]
@@ -145,49 +114,43 @@ _data = {
 &"label": SubResource("Animation_5kxst")
 }
 
-[node name="cutscene_control" type="Node2D"]
+[node name="cutscene_control" type="Node2D" unique_id=1541218193]
 script = ExtResource("1_fep1l")
 
-[node name="doutor" type="AudioStreamPlayer" parent="."]
+[node name="doutor" type="AudioStreamPlayer" parent="." unique_id=1857065802]
 stream = ExtResource("3_fep1l")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ckbqd")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2051850051]
+libraries/ = SubResource("AnimationLibrary_ckbqd")
 
-[node name="felice" type="AudioStreamPlayer" parent="."]
+[node name="felice" type="AudioStreamPlayer" parent="." unique_id=864727721]
 stream = ExtResource("4_udql5")
+volume_db = -10.0
 
-[node name="luz" type="PointLight2D" parent="."]
+[node name="luz" type="PointLight2D" parent="." unique_id=1242247391]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("3_42n74")
 
-[node name="luz2" type="PointLight2D" parent="."]
+[node name="luz2" type="PointLight2D" parent="." unique_id=1700069073]
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("3_42n74")
 
-[node name="SalaControle" type="Sprite2D" parent="."]
+[node name="SalaControle" type="Sprite2D" parent="." unique_id=407941747]
 position = Vector2(971.079, 540.914)
 scale = Vector2(1.02925, 1.06836)
 texture = ExtResource("4_nflcu")
 
-[node name="GravadorFase4Png" type="Sprite2D" parent="."]
+[node name="GravadorFase4Png" type="Sprite2D" parent="." unique_id=169660862]
 position = Vector2(1000.08, 579.913)
 scale = Vector2(0.565543, 0.53585)
 texture = ExtResource("5_fep1l")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 1920.0
-offset_bottom = 1085.0
-color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=676268002]
 offset_left = 1.0
 offset_top = 979.0
 offset_right = 1922.0
@@ -198,3 +161,24 @@ theme_override_font_sizes/font_size = 21
 text = "desconhecido: Eu sei que voce tem evitado falar..."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=35469045]
+offset_right = 1920.0
+offset_bottom = 1085.0
+color = Color(0, 0, 0, 1)
+
+[node name="pause" type="Button" parent="." unique_id=937302080]
+offset_left = 1034.0
+offset_top = 511.0
+offset_right = 1127.4211
+offset_bottom = 588.6317
+scale = Vector2(0.7599988, 0.7599988)
+flat = true
+
+[node name="pause2" type="Button" parent="." unique_id=1759465025]
+offset_left = 879.0
+offset_top = 511.0
+offset_right = 984.5427
+offset_bottom = 586.8214
+scale = Vector2(0.61586404, 0.804522)
+flat = true

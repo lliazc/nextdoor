@@ -1,13 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://brl5t25mf4n75"]
+[gd_scene format=3 uid="uid://brl5t25mf4n75"]
 
 [ext_resource type="Script" uid="uid://dhtqij433x6ru" path="res://scripts/menu.gd" id="1_ouvjf"]
 [ext_resource type="Texture2D" uid="uid://cx4s8xllrywm" path="res://objetos/img/pixil-frame-0 (7) (1).png" id="2_ktn08"]
-[ext_resource type="Texture2D" uid="uid://kskidniphjhg" path="res://objetos/img/Recepção fase 5 (1) (1).png" id="2_ouvjf"]
-[ext_resource type="Texture2D" uid="uid://b7gusgqesq3mq" path="res://objetos/img/Início (1).png" id="4_q3hg0"]
-[ext_resource type="Texture2D" uid="uid://b4nrql4rj5wuk" path="res://objetos/img/Créditos (1).png" id="5_g7b7m"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm3oy"]
-size = Vector2(474.5, 479)
+[ext_resource type="Texture2D" uid="uid://o7tkc58wtxjk" path="res://objetos/img/87 Sem Título_20260831120327.png" id="2_q3hg0"]
+[ext_resource type="Texture2D" uid="uid://d4i7ojq86ty11" path="res://objetos/img/Design sem nome (9).png" id="5_g7b7m"]
+[ext_resource type="Texture2D" uid="uid://di5imywdeh1g3" path="res://objetos/img/Design sem nome (8).png" id="6_g7b7m"]
+[ext_resource type="Texture2D" uid="uid://u3mek51fptps" path="res://objetos/img/Design sem nome (7).png" id="6_q3hg0"]
 
 [sub_resource type="Animation" id="Animation_q3hg0"]
 length = 0.001
@@ -20,12 +18,49 @@ tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/luz:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("creditos/ColorRect:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(9, 1076)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("creditos/ColorRect2:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(600, 1076)]
 }
 
 [sub_resource type="Animation" id="Animation_ouvjf"]
 resource_name = "inicio"
+length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -34,84 +69,136 @@ tracks/0/path = NodePath("Node2D/luz2:enabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.633333),
+"times": PackedFloat32Array(0, 1.2333333, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [true, false, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Node2D/luz:enabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, false]
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_g7b7m"]
+resource_name = "menu"
+length = 6.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("creditos/ColorRect:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 1.0920492),
+"transitions": PackedFloat32Array(0.2679431, 0.9659363),
+"update": 0,
+"values": [Vector2(0, 1076), Vector2(590, 1076)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("creditos/ColorRect2:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.0920492),
+"transitions": PackedFloat32Array(0.26794344, 1),
+"update": 0,
+"values": [Vector2(0, 1076), Vector2(600, 1076)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g7b7m"]
 _data = {
 &"RESET": SubResource("Animation_q3hg0"),
-&"inicio": SubResource("Animation_ouvjf")
+&"inicio": SubResource("Animation_ouvjf"),
+&"menu": SubResource("Animation_g7b7m")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa26g"]
-size = Vector2(1499.5, 579)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ja42g"]
-size = Vector2(1645, 362)
-
-[node name="Menu" type="Node2D"]
+[node name="Menu" type="Node2D" unique_id=2049452430]
 script = ExtResource("1_ouvjf")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=275705191]
 position = Vector2(966.5, 537)
-scale = Vector2(1.05716, 1.05469)
-texture = ExtResource("2_ouvjf")
+scale = Vector2(0.5203376, 0.5191218)
+texture = ExtResource("2_q3hg0")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Node2D" type="Node2D" parent="." unique_id=466910964]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(874, 581)
-shape = SubResource("RectangleShape2D_fm3oy")
-
-[node name="Node2D" type="Node2D" parent="."]
-
-[node name="luz" type="PointLight2D" parent="Node2D"]
+[node name="luz" type="PointLight2D" parent="Node2D" unique_id=1983312325]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
+enabled = false
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("2_ktn08")
 
-[node name="luz2" type="PointLight2D" parent="Node2D"]
+[node name="luz2" type="PointLight2D" parent="Node2D" unique_id=1099150857]
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("2_ktn08")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=898912842]
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_g7b7m")
-}
-autoplay = "inicio"
+libraries/ = SubResource("AnimationLibrary_g7b7m")
+autoplay = &"inicio"
 
-[node name="inicio" type="Area2D" parent="."]
-
-[node name="Início" type="Sprite2D" parent="inicio"]
-position = Vector2(1373.6, 423.96)
-scale = Vector2(0.178126, 0.178126)
-texture = ExtResource("4_q3hg0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="inicio"]
-position = Vector2(1384.85, 423.46)
-scale = Vector2(0.178126, 0.178126)
-shape = SubResource("RectangleShape2D_sa26g")
-
-[node name="creditos" type="Area2D" parent="."]
-
-[node name="Créditos" type="Sprite2D" parent="creditos"]
-position = Vector2(1411.47, 657.889)
-scale = Vector2(0.194239, 0.194239)
-texture = ExtResource("5_g7b7m")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="creditos"]
-position = Vector2(1395.97, 654.889)
-scale = Vector2(0.194239, 0.194239)
-shape = SubResource("RectangleShape2D_ja42g")
-
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=249948925]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="logo" type="Sprite2D" parent="." unique_id=76467315]
+modulate = Color(2.1382592, 2.1382592, 2.0485804, 1)
+position = Vector2(1008.0002, 330.00003)
+scale = Vector2(0.39036182, 0.4822812)
+texture = ExtResource("6_q3hg0")
+
+[node name="Control" type="Control" parent="." unique_id=1830660487]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="creditos" type="Button" parent="Control" unique_id=2062045999]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 629.0
+offset_right = 2231.0
+offset_bottom = 1717.0
+scale = Vector2(0.1929555, 0.1929555)
+icon = ExtResource("5_g7b7m")
+flat = true
+
+[node name="iniciar" type="Button" parent="Control" unique_id=337182365]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 499.0
+offset_right = 2231.0
+offset_bottom = 1587.0
+scale = Vector2(0.15292567, 0.15292567)
+icon = ExtResource("6_g7b7m")
+flat = true
+expand_icon = true
+
+[node name="creditos" type="Node2D" parent="." unique_id=1516936758]
+visible = false
+
+[node name="ColorRect2" type="ColorRect" parent="creditos" unique_id=959132038]
+offset_left = -30.0
+offset_right = 570.0
+offset_bottom = 1076.0
+color = Color(0.627451, 0.44313726, 0.2509804, 1)
+
+[node name="ColorRect" type="ColorRect" parent="creditos" unique_id=1689736535]
+offset_left = -30.0
+offset_right = -21.0
+offset_bottom = 1076.0
+color = Color(1, 0.7764706, 0.28235295, 1)

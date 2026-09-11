@@ -22,6 +22,8 @@ func verificar_codigo(texto_digitado = ""):
 		texto_digitado = entrada.text.strip_edges()
 	
 	if Dados.verificar_esc_senha_avancada(texto_digitado):
+		Dados.esc_var = true
+		queue_free()
 		print("Senha correta!")
 		get_tree().change_scene_to_file("res://cenas/corredor.tscn")
 	else:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://borfrnbmj7hct"]
+[gd_scene format=3 uid="uid://borfrnbmj7hct"]
 
 [ext_resource type="Script" uid="uid://cajgu2mn006x6" path="res://objetos/scripts/gaveta_control.gd" id="1_6d770"]
 [ext_resource type="Texture2D" uid="uid://bgrw7orjaod6g" path="res://objetos/img/Gaveta fase 4 sem gravador e papel (1).png" id="2_v65n5"]
@@ -8,44 +8,44 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ij4jl"]
 size = Vector2(338, 442.866)
 
-[node name="gaveta_control" type="Node2D"]
+[node name="gaveta_control" type="Node2D" unique_id=302356078]
 script = ExtResource("1_6d770")
 
-[node name="areagaveta" type="Area2D" parent="."]
+[node name="areagaveta" type="Area2D" parent="." unique_id=1876883547]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="areagaveta"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="areagaveta" unique_id=1991628148]
 visible = false
 z_index = 1
 polygon = PackedVector2Array(33, 128, 23, 799, 1778, 821, 1702, 115)
 
-[node name="GavetaSemGravadorFase4" type="Sprite2D" parent="areagaveta"]
+[node name="GavetaSemGravadorFase4" type="Sprite2D" parent="areagaveta" unique_id=1911465752]
 position = Vector2(933, 547)
 scale = Vector2(0.948258, 0.966942)
 texture = ExtResource("2_v65n5")
 
-[node name="gravador" type="Area2D" parent="areagaveta"]
+[node name="gravador" type="Area2D" parent="areagaveta" unique_id=768008895]
 
-[node name="Sprite2D" type="Sprite2D" parent="areagaveta/gravador"]
+[node name="Sprite2D" type="Sprite2D" parent="areagaveta/gravador" unique_id=1151105759]
 position = Vector2(1469.91, 512.5)
 rotation = -0.330602
 scale = Vector2(0.288111, 0.234037)
 texture = ExtResource("3_ooroy")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="areagaveta/gravador"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="areagaveta/gravador" unique_id=1580222847]
 polygon = PackedVector2Array(1310, 366, 1498, 307, 1624, 658, 1435, 724)
 
-[node name="tradutor" type="Area2D" parent="areagaveta"]
+[node name="tradutor" type="Area2D" parent="areagaveta" unique_id=982534884]
 
-[node name="PapelGavetaFase4" type="Sprite2D" parent="areagaveta/tradutor"]
+[node name="PapelGavetaFase4" type="Sprite2D" parent="areagaveta/tradutor" unique_id=970904602]
 position = Vector2(928, 526)
 texture = ExtResource("4_alsgl")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="areagaveta/tradutor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="areagaveta/tradutor" unique_id=1015811001]
 position = Vector2(488.376, 511.502)
 rotation = -0.624399
 shape = SubResource("RectangleShape2D_ij4jl")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=997864568]
 offset_left = 823.0
 offset_top = 979.0
 offset_right = 1079.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://oa76dkpjvoys"]
+[gd_scene format=3 uid="uid://oa76dkpjvoys"]
 
 [ext_resource type="Script" uid="uid://cr40w4oq73j81" path="res://scripts/escritorio.gd" id="1_gv4p7"]
 [ext_resource type="Texture2D" uid="uid://vgiyevina8mf" path="res://objetos/img/Escritório fase 3 sem papel (1).png" id="2_ahhrm"]
@@ -32,58 +32,58 @@ size = Vector2(90, 91)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6gycp"]
 size = Vector2(132, 94)
 
-[node name="escritorio" type="Node2D"]
+[node name="escritorio" type="Node2D" unique_id=1132430530]
 script = ExtResource("1_gv4p7")
 metadata/_edit_vertical_guides_ = [944.0]
 metadata/_edit_horizontal_guides_ = [925.0]
 
-[node name="corredorluz" type="PointLight2D" parent="."]
+[node name="corredorluz" type="PointLight2D" parent="." unique_id=619450676]
 position = Vector2(892.5, 543.5)
 scale = Vector2(77.706, 20.9952)
 energy = 0.9
 blend_mode = 1
 texture = ExtResource("3_amjak")
 
-[node name="corredorluz2" type="PointLight2D" parent="."]
+[node name="corredorluz2" type="PointLight2D" parent="." unique_id=1815722836]
 position = Vector2(965, 543.5)
 scale = Vector2(29.9375, 16.7656)
 energy = 0.69
 texture = ExtResource("3_amjak")
 
-[node name="Escritorio" type="Sprite2D" parent="."]
+[node name="Escritorio" type="Sprite2D" parent="." unique_id=1757524553]
 position = Vector2(962, 538.5)
 scale = Vector2(1.01763, 1.07324)
 texture = ExtResource("2_ahhrm")
 
-[node name="papel" type="Area2D" parent="."]
+[node name="papel" type="Area2D" parent="." unique_id=322058521]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="papel"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="papel" unique_id=1146226797]
 position = Vector2(598.5, 350.5)
 shape = SubResource("RectangleShape2D_gv4p7")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="papel"]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="papel" unique_id=2140818129]
 position = Vector2(562.5, 463.5)
 shape = SubResource("RectangleShape2D_amjak")
 
-[node name="dica" type="Area2D" parent="."]
+[node name="dica" type="Area2D" parent="." unique_id=1743568672]
 
-[node name="PapelDicaFase3" type="Sprite2D" parent="dica"]
+[node name="PapelDicaFase3" type="Sprite2D" parent="dica" unique_id=415372315]
 position = Vector2(956, 536)
 texture = ExtResource("3_q6hcv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="dica"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dica" unique_id=1488780127]
 position = Vector2(621.5, 517.5)
 shape = SubResource("RectangleShape2D_iffbx")
 
-[node name="receita" type="Area2D" parent="."]
+[node name="receita" type="Area2D" parent="." unique_id=456139289]
 position = Vector2(383, -19)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="receita"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="receita" unique_id=1327936986]
 z_index = 1
 position = Vector2(431, 484)
 shape = SubResource("RectangleShape2D_ahhrm")
 
-[node name="Label" type="Label" parent="receita/CollisionShape2D"]
+[node name="Label" type="Label" parent="receita/CollisionShape2D" unique_id=121150144]
 offset_left = 823.0
 offset_top = 979.0
 offset_right = 1079.0
@@ -96,11 +96,11 @@ text = "Clique par interagir
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PapelReceitaFase3" type="Sprite2D" parent="receita"]
+[node name="PapelReceitaFase3" type="Sprite2D" parent="receita" unique_id=480607044]
 position = Vector2(956, 533)
 texture = ExtResource("4_6gycp")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=909821499]
 offset_left = -3.0
 offset_top = 998.0
 offset_right = 1920.0
@@ -108,42 +108,42 @@ offset_bottom = 1028.0
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 
-[node name="gaveta_escritorio" type="Area2D" parent="."]
+[node name="gaveta_escritorio" type="Area2D" parent="." unique_id=119656239]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta_escritorio"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gaveta_escritorio" unique_id=87010625]
 position = Vector2(1444.5, 770)
 shape = SubResource("RectangleShape2D_q6hcv")
 
-[node name="laudo" type="Area2D" parent="."]
+[node name="laudo" type="Area2D" parent="." unique_id=1475473993]
 position = Vector2(19, 19)
 
-[node name="PapelCódigoFase3" type="Sprite2D" parent="laudo"]
+[node name="PapelCódigoFase3" type="Sprite2D" parent="laudo" unique_id=889109772]
 position = Vector2(945, 511)
 texture = ExtResource("5_p23qr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="laudo"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="laudo" unique_id=889308123]
 position = Vector2(687.75, 431)
 shape = SubResource("RectangleShape2D_h3mv8")
 
-[node name="codigof3" type="Area2D" parent="."]
+[node name="codigof3" type="Area2D" parent="." unique_id=1286862497]
 position = Vector2(-110, 42)
 
-[node name="PapelCódigoFase3" type="Sprite2D" parent="codigof3"]
+[node name="PapelCódigoFase3" type="Sprite2D" parent="codigof3" unique_id=404198334]
 position = Vector2(781, 491)
 texture = ExtResource("5_p23qr")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="codigof3"]
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="codigof3" unique_id=1116868061]
 position = Vector2(526, 411)
 shape = SubResource("RectangleShape2D_fab3u")
 
-[node name="voltar" type="Area2D" parent="."]
+[node name="voltar" type="Area2D" parent="." unique_id=1557858573]
 
-[node name="Seta" type="Sprite2D" parent="voltar"]
+[node name="Seta" type="Sprite2D" parent="voltar" unique_id=2088859060]
 position = Vector2(172, 865)
 rotation = 3.14159
 scale = Vector2(0.120218, -0.125227)
 texture = ExtResource("6_q6hcv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="voltar"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="voltar" unique_id=2022981445]
 position = Vector2(169, 855)
 shape = SubResource("RectangleShape2D_6gycp")

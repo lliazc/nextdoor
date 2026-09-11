@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://c1q7tct3vw4s" path="res://objetos/scripts/quadro.gd" id="1_2cw7s"]
 [ext_resource type="Texture2D" uid="uid://b1ot7nkpgu3sk" path="res://objetos/img/Quadro fase 2 (1).png" id="2_ol6xr"]
 [ext_resource type="Texture2D" uid="uid://c7hpuse0qdjw0" path="res://objetos/img/Atras do quadro fase 2 (1).png" id="3_2cw7s"]
-[ext_resource type="Texture2D" uid="uid://cevc2j2f7v7im" path="res://objetos/img/Seta redonda (1).png" id="4_2cw7s"]
 [ext_resource type="Texture2D" uid="uid://cquh1ff4gpqer" path="res://objetos/img/Chave quadro fase 2 (1).png" id="4_fntk5"]
+[ext_resource type="Texture2D" uid="uid://b4fv028tv28fx" path="res://objetos/img/26 Sem Título_20260903172743.png" id="5_2cw7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3odtm"]
+size = Vector2(1941, 1103)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2qyxf"]
 size = Vector2(895.8066, 953.7928)
@@ -81,9 +84,17 @@ _data = {
 [node name="quadro" type="Node2D" unique_id=1413446798]
 script = ExtResource("1_2cw7s")
 metadata/_edit_horizontal_guides_ = [186.0, 182.0, 885.0]
-metadata/_edit_vertical_guides_ = [1259.0, 507.0]
+metadata/_edit_vertical_guides_ = [1271.0, 507.0]
+
+[node name="intangir" type="StaticBody2D" parent="." unique_id=222358060]
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="intangir" unique_id=643564111]
+position = Vector2(960.5, 541.5)
+shape = SubResource("RectangleShape2D_3odtm")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1113184855]
+z_index = 1
 position = Vector2(230, 144)
 scale = Vector2(0.732301, 0.743348)
 
@@ -99,12 +110,14 @@ scale = Vector2(1.0016979, 0.998169)
 texture = ExtResource("3_2cw7s")
 
 [node name="chave" type="Button" parent="Area2D/frente/comchave" unique_id=309910963]
-offset_left = -692.20703
-offset_top = -482.75156
-offset_right = 1235.793
-offset_bottom = 605.2484
+offset_left = -81.887665
+offset_top = 3.5179176
+offset_right = 82.10977
+offset_bottom = 194.37857
+scale = Vector2(0.6734626, 0.6734626)
 icon = ExtResource("4_fntk5")
 flat = true
+expand_icon = true
 
 [node name="Control" type="Control" parent="Area2D" unique_id=1736196172]
 layout_mode = 3
@@ -115,18 +128,20 @@ offset_right = 1950.42
 offset_bottom = 1149.84
 
 [node name="girar" type="Button" parent="Area2D/Control" unique_id=1560821741]
+z_index = 2
 layout_mode = 0
 offset_left = -226.68622
 offset_top = -82.05754
 offset_right = 1701.3137
 offset_bottom = 1005.94244
 scale = Vector2(0.2126315, 0.16699389)
-icon = ExtResource("4_2cw7s")
+icon = ExtResource("5_2cw7s")
 flat = true
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1867701695]
 z_index = 1
-position = Vector2(905.36523, 475.55115)
+position = Vector2(901.26874, 501.7838)
 scale = Vector2(0.9999999, 1)
 shape = SubResource("RectangleShape2D_2qyxf")
 

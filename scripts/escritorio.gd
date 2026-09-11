@@ -1,11 +1,11 @@
 extends Node2D
 @onready var hover_label = $Label
 
-# Variável para controlar se já está mostrando texto
 var mostrando_texto_longo = false
 @onready var esc_error_cena = preload("res://esc_text.tscn")  # Adicione esta linha
 
 func _ready() -> void:
+	Dados.esc_cena = true
 	# Configura a visibilidade dos itens baseado no Dados
 	_atualizar_visibilidade_itens()
 	
@@ -57,9 +57,12 @@ func _on_mouse_exited_voltar():
 		hover_label.visible = false
 
 func _on_input_event_voltar(_viewport, event, _shape_idx):
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var esc_error_instancia = esc_error_cena.instantiate()
-		get_tree().root.add_child(esc_error_instancia)  # Adiciona como filho da raíz
+	if Dados.esc_cena == true and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if Dados.esc_var == false:
+			var esc_error_instancia = esc_error_cena.instantiate()
+			get_tree().root.add_child(esc_error_instancia)  
+		elif  Dados.esc_var == true:
+			get_tree().change_scene_to_file("res://cenas/corredor.tscn")
 
 func _on_mouse_entered_codigo():
 	if not mostrando_texto_longo and not Dados.codfase3:  # Só mostra hover se o item não foi coletado

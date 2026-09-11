@@ -3,7 +3,6 @@ extends Node2D
 @export var fase_um = preload("res://cenas/corredor.tscn")
 
 func _ready() -> void:
-	Audiomanager.closing_door.play()
 	anim.animation_finished.connect(_on_animation_finished)
 	anim.play("new")
 	
